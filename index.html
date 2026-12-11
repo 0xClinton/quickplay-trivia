@@ -3,169 +3,139 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081426">
 <title>QuickPlay Trivia</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#071426;color:#fff;min-height:100vh;padding:22px}
-.container{max-width:520px;margin:35px auto;background:#10243d;padding:25px;border-radius:20px;box-shadow:0 10px 35px #0005}
-.logo{text-align:center;color:#19d5e8;font-size:27px;font-weight:bold}
-.tag{text-align:center;color:#a9bdd3;margin:8px 0 25px}
-h2{text-align:center}
-button,select{width:100%;padding:15px;margin:8px 0;border:0;border-radius:10px;font-size:16px}
-button{background:#12cde0;color:#061525;font-weight:bold;cursor:pointer}
-button:hover{opacity:.88}
-.option{background:#203b5b;color:white;text-align:left;border:1px solid #45617e}
-.option:disabled{opacity:.8}
-#feedback{padding:12px;margin-top:12px;border-radius:10px;line-height:1.5}
-.info{display:flex;justify-content:space-between;color:#b9cee2;margin:15px 0}
-.hidden{display:none}
-#question{font-size:20px;line-height:1.4}
-.small{color:#b9cee2;text-align:center;font-size:14px}
+:root{--bg:#081426;--panel:#10233d;--panel2:#142c49;--cyan:#22d3ee;--gold:#fbbf24;--white:#f4f8ff;--muted:#a9bad0;--green:#34d399;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#173657 0,#081426 55%);color:var(--white);font-family:Arial,Helvetica,sans-serif;padding:18px}
+.wrap{max-width:680px;margin:0 auto}.brand{text-align:center;padding:22px 8px 18px}.logo{font-size:42px}.brand h1{margin:8px 0 5px;font-size:30px;letter-spacing:.4px}.brand h1 span{color:var(--cyan)}.tag{color:var(--muted);font-size:14px}
+.card{background:rgba(16,35,61,.96);border:1px solid #294563;border-radius:20px;padding:22px;box-shadow:0 16px 45px #0005;margin:14px 0}
+h2{font-size:21px;margin:0 0 15px}.muted{color:var(--muted)}.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.choice{border:1px solid #34516e;background:var(--panel2);color:var(--white);padding:14px 10px;border-radius:13px;font-size:15px;text-align:left;cursor:pointer}
+.choice.selected{border:2px solid var(--cyan);background:#123d56}.choice small{display:block;color:var(--muted);margin-top:5px}
+select,.primary,.secondary{width:100%;padding:14px;border-radius:12px;font-size:16px;margin-top:10px}
+select{background:#0b1b30;color:white;border:1px solid #34516e}
+.primary{border:0;background:var(--cyan);color:#062033;font-weight:800;cursor:pointer}.secondary{background:transparent;border:1px solid #54708d;color:white;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.topline{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:14px;margin-bottom:14px}
+.track{height:8px;background:#263d58;border-radius:9px;overflow:hidden;margin:10px 0 22px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .25s}
+.timerrow{display:flex;align-items:center;justify-content:space-between;margin:8px 0 18px}.timer{font-size:24px;font-weight:bold;color:var(--gold)}
+.question{font-size:22px;line-height:1.35;margin:8px 0 20px}
+.answers{display:grid;gap:10px}.answer{background:#183451;border:1px solid #385775;color:white;border-radius:12px;padding:15px;text-align:left;font-size:16px;cursor:pointer}.answer.correct{border-color:var(--green);background:#124638}.answer.wrong{border-color:var(--red);background:#51283a}.answer:disabled{cursor:default;opacity:1}
+.feedback{margin-top:15px;padding:13px;border-radius:12px;background:#0b1b30;color:var(--muted);line-height:1.45;min-height:48px}
+.scorebig{font-size:48px;font-weight:800;color:var(--gold);text-align:center;margin:12px}.center{text-align:center}.hidden{display:none!important}
+.pill{display:inline-block;border:1px solid #3a5877;border-radius:20px;padding:6px 10px;color:var(--muted);font-size:12px}
+@media(max-width:420px){body{padding:12px}.card{padding:17px}.brand h1{font-size:26px}.question{font-size:20px}.categories{gap:8px}.choice{padding:12px 9px}}
 </style>
 </head>
 <body>
-<div class="container">
-  <div class="logo">⚡ QUICKPLAY TRIVIA</div>
-  <p class="tag">Think Fast. Answer Smart. Climb Higher.</p>
-
-  <section id="home">
-    <h2>Ready to challenge yourself?</h2>
-    <p class="small">Choose a category and test your knowledge.</p>
-    <select id="category">
-      <option value="all">All Categories</option>
-      <option value="General Knowledge">General Knowledge</option>
-      <option value="Science">Science</option>
-      <option value="Technology">Technology</option>
-      <option value="Mathematics">Mathematics</option>
-      <option value="Sports">Sports</option>
-      <option value="History & Culture">History & Culture</option>
-    </select>
-    <button onclick="startGame()">START PLAYING</button>
-  </section>
-
-  <section id="game" class="hidden">
-    <div class="info">
-      <span id="progress">Question 1/10</span>
-      <span>⏱ <span id="timer">20</span>s</span>
-      <span>⭐ <span id="score">0</span></span>
-    </div>
-    <h2 id="question"></h2>
-    <div id="answers"></div>
-    <div id="feedback" class="hidden"></div>
-    <button id="next" class="hidden" onclick="nextQuestion()">NEXT QUESTION</button>
-  </section>
-
-  <section id="result" class="hidden">
-    <h2>🏆 Round Completed!</h2>
-    <h1 id="finalScore" style="text-align:center;color:#19d5e8"></h1>
-    <p id="message" class="small"></p>
-    <button onclick="showHome()">PLAY AGAIN</button>
-  </section>
+<div class="wrap">
+<header class="brand"><div class="logo">⚡</div><h1>QuickPlay <span>Trivia</span></h1><div class="tag">Think Fast. Answer Smart. Climb Higher.</div></header>
+<section id="setup" class="card">
+<h2>Choose your challenge</h2>
+<p class="muted">Select a category and difficulty. Each round contains up to 10 questions.</p>
+<div id="categories" class="categories"></div>
+<label for="difficulty" class="muted" style="display:block;margin-top:18px">Difficulty level</label>
+<select id="difficulty"><option value="All">All levels</option><option value="Easy">Easy</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select>
+<button id="start" class="primary">Start Playing</button>
+<p class="muted center" style="font-size:12px;margin-bottom:0">10 points for every correct answer · 20 seconds per question</p>
+</section>
+<section id="game" class="card hidden">
+<div class="topline"><span id="categoryLabel">Category</span><span id="counter">Question 1 / 10</span></div>
+<div class="track"><div id="progress" class="bar"></div></div>
+<div class="timerrow"><span class="pill" id="levelLabel">EASY</span><span class="timer">⏱ <span id="time">20</span>s</span></div>
+<div id="question" class="question"></div>
+<div id="answers" class="answers"></div>
+<div id="feedback" class="feedback">Choose the best answer.</div>
+<button id="next" class="primary hidden">Next Question</button>
+</section>
+<section id="result" class="card hidden center">
+<div class="pill">ROUND COMPLETED</div><h2 style="margin-top:16px">Your result</h2>
+<div id="finalScore" class="scorebig">0 / 100</div>
+<p id="resultMessage" class="muted"></p><p id="resultDetail"></p>
+<button id="again" class="primary">Play Again</button><button id="home" class="secondary">Change Category</button>
+</section>
+<footer class="center muted" style="font-size:12px;padding:10px">QuickPlay Trivia · Keep learning, keep climbing.</footer>
 </div>
-
 <script>
-const questions = [
-{c:"General Knowledge",q:"Which is the largest ocean on Earth?",a:["Atlantic","Indian","Pacific","Arctic"],correct:2,e:"The Pacific Ocean is the largest and deepest ocean."},
-{c:"Science",q:"Which planet is known as the Red Planet?",a:["Venus","Mars","Jupiter","Mercury"],correct:1,e:"Mars appears reddish because of iron oxide on its surface."},
-{c:"Technology",q:"What does CPU stand for?",a:["Central Processing Unit","Computer Power Utility","Central Program User","Control Processing Unit"],correct:0,e:"CPU means Central Processing Unit."},
-{c:"Mathematics",q:"What is 15 × 4?",a:["45","50","60","65"],correct:2,e:"15 multiplied by 4 equals 60."},
-{c:"Sports",q:"How many players does a football team have on the field?",a:["9","10","11","12"],correct:2,e:"A standard football team has 11 players on the field."},
-{c:"History & Culture",q:"Which ancient civilisation built the pyramids at Giza?",a:["Romans","Egyptians","Greeks","Persians"],correct:1,e:"The ancient Egyptians built the famous pyramids at Giza."},
-{c:"Science",q:"What gas do plants absorb from the atmosphere?",a:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],correct:2,e:"Plants absorb carbon dioxide during photosynthesis."},
-{c:"General Knowledge",q:"How many continents are commonly recognised?",a:["5","6","7","8"],correct:2,e:"The commonly taught model recognises seven continents."},
-{c:"Technology",q:"Which of these is a web browser?",a:["Linux","Chrome","Python","Bluetooth"],correct:1,e:"Google Chrome is a web browser."},
-{c:"Mathematics",q:"What is the square root of 144?",a:["10","11","12","14"],correct:2,e:"12 × 12 = 144, so the square root is 12."},
-{c:"Sports",q:"In which sport is Wimbledon a major championship?",a:["Golf","Tennis","Cricket","Rugby"],correct:1,e:"Wimbledon is one of tennis's four Grand Slam tournaments."},
-{c:"History & Culture",q:"The Great Wall is located in which country?",a:["India","Japan","China","Thailand"],correct:2,e:"The Great Wall is a historic fortification in China."}
+const bank = [
+["General Knowledge","Easy","What is the capital city of France?","Paris",["Rome","Madrid","Berlin"],"Paris is the capital of France."],
+["General Knowledge","Easy","How many days are in a standard week?","7",["5","6","8"],"A standard week has seven days."],
+["General Knowledge","Easy","Which animal is known as the king of the jungle?","Lion",["Tiger","Elephant","Leopard"],"The lion is commonly called the king of the jungle."],
+["General Knowledge","Easy","Which is the largest ocean on Earth?","Pacific Ocean",["Atlantic Ocean","Indian Ocean","Arctic Ocean"],"The Pacific Ocean is the world's largest."],
+["General Knowledge","Easy","How many colours are traditionally named in a rainbow?","7",["5","6","8"],"The traditional count is seven colours."],
+["General Knowledge","Intermediate","Which country has the city of Kyoto?","Japan",["China","Thailand","South Korea"],"Kyoto is a historic city in Japan."],
+["General Knowledge","Intermediate","What is the currency of the United Kingdom?","Pound sterling",["Euro","Dollar","Franc"],"The UK's currency is the pound sterling."],
+["General Knowledge","Intermediate","Which language has the most native speakers worldwide?","Mandarin Chinese",["English","Spanish","Arabic"],"Mandarin Chinese has the largest number of native speakers."],
+["General Knowledge","Advanced","Which treaty formally created the European Union?","Maastricht Treaty",["Treaty of Rome","Treaty of Lisbon","Treaty of Versailles"],"The Maastricht Treaty was signed in 1992."],
+["General Knowledge","Advanced","Which country was formerly known as Ceylon?","Sri Lanka",["Myanmar","Cambodia","Laos"],"Ceylon became known as Sri Lanka in 1972."],
+
+["Mathematics","Easy","What is 8 × 7?","56",["48","54","64"],"Eight multiplied by seven equals 56."],
+["Mathematics","Easy","What is half of 90?","45",["40","50","55"],"Half of 90 is 45."],
+["Mathematics","Easy","How many sides does a hexagon have?","6",["5","7","8"],"A hexagon has six sides."],
+["Mathematics","Easy","What is 100 divided by 4?","25",["20","30","40"],"100 divided by 4 equals 25."],
+["Mathematics","Easy","What is 15 + 27?","42",["40","41","43"],"15 plus 27 equals 42."],
+["Mathematics","Intermediate","What is the square root of 144?","12",["10","11","14"],"12 × 12 = 144."],
+["Mathematics","Intermediate","What is 15% of 200?","30",["20","25","35"],"0.15 × 200 = 30."],
+["Mathematics","Intermediate","Solve: 3x = 27.","9",["6","8","12"],"Divide both sides by 3: x = 9."],
+["Mathematics","Advanced","What is the derivative of x²?","2x",["x","x³","2"],"Using the power rule, d(x²)/dx = 2x."],
+["Mathematics","Advanced","What is the sum of the interior angles of a hexagon?","720°",["540°","600°","900°"],"The sum is (6 − 2) × 180° = 720°."],
+
+["Science","Easy","Which planet is known as the Red Planet?","Mars",["Venus","Jupiter","Mercury"],"Iron minerals on Mars give it a reddish appearance."],
+["Science","Easy","What gas do humans need to breathe to survive?","Oxygen",["Carbon dioxide","Nitrogen","Helium"],"Humans use oxygen for cellular respiration."],
+["Science","Easy","What is H₂O commonly known as?","Water",["Hydrogen","Salt","Oxygen"],"H₂O is the chemical formula for water."],
+["Science","Easy","Which part of a plant absorbs most water?","Roots",["Leaves","Flower","Stem"],"Roots absorb water and minerals from the soil."],
+["Science","Easy","What force pulls objects toward Earth?","Gravity",["Friction","Magnetism","Pressure"],"Gravity attracts objects toward Earth's centre."],
+["Science","Intermediate","What is the approximate speed of light in a vacuum?","300,000 km/s",["30,000 km/s","150,000 km/s","3,000 km/s"],"Light travels at about 300,000 kilometres per second."],
+["Science","Intermediate","Which organ pumps blood around the human body?","Heart",["Liver","Lung","Kidney"],"The heart pumps blood through the circulatory system."],
+["Science","Intermediate","What is the basic unit of life?","Cell",["Atom","Tissue","Organ"],"The cell is the basic structural and functional unit of life."],
+["Science","Advanced","What is the pH of a neutral solution at 25°C?","7",["0","5","14"],"At 25°C, a neutral solution has a pH of 7."],
+["Science","Advanced","Which particles have a negative electric charge?","Electrons",["Protons","Neutrons","Photons"],"Electrons carry a negative electric charge."],
+
+["Technology","Easy","What does CPU stand for?","Central Processing Unit",["Computer Personal Unit","Central Program Utility","Core Processing User"],"The CPU is the main processor of a computer."],
+["Technology","Easy","Which device is commonly used to move a cursor?","Mouse",["Printer","Speaker","Scanner"],"A computer mouse controls the pointer on screen."],
+["Technology","Easy","What does WWW stand for?","World Wide Web",["World Web Window","Wide World Wire","Web World Work"],"WWW means World Wide Web."],
+["Technology","Easy","Which of these is an operating system?","Android",["Bluetooth","Wi-Fi","USB"],"Android is an operating system for mobile devices."],
+["Technology","Easy","What does USB commonly connect?","Electronic devices",["Only televisions","Only cameras","Only keyboards"],"USB is a standard for connecting and transferring data between devices."],
+["Technology","Intermediate","What does URL stand for?","Uniform Resource Locator",["Universal Record Link","Unified Reference Line","User Routing Location"],"A URL is the address of a resource on the web."],
+["Technology","Intermediate","What is phishing?","A deceptive attempt to steal information",["A computer upgrade","A coding language","A data backup"],"Phishing uses deceptive messages or sites to obtain sensitive information."],
+["Technology","Intermediate","Which number system do computers fundamentally use?","Binary",["Decimal","Roman","Octal only"],"Digital computers represent data using binary digits, 0 and 1."],
+["Technology","Advanced","What does API stand for?","Application Programming Interface",["Applied Program Internet","Advanced Processing Input","Application Protocol Integration"],"An API defines how software components communicate."],
+["Technology","Advanced","Which encryption method uses a public and a private key?","Asymmetric encryption",["Hashing","Symmetric encryption","Tokenisation"],"Asymmetric cryptography uses a mathematically related key pair."],
+
+["Sports","Easy","How many players does a football team have on the field?","11",["9","10","12"],"A standard association football team fields eleven players."],
+["Sports","Easy","In which sport is a shuttlecock used?","Badminton",["Tennis","Squash","Volleyball"],"Badminton is played with a shuttlecock."],
+["Sports","Easy","How many rings are on the Olympic symbol?","5",["4","6","7"],"The Olympic symbol has five interlocking rings."],
+["Sports","Easy","Which sport is played at Wimbledon?","Tennis",["Golf","Cricket","Rugby"],"Wimbledon is a major tennis tournament."],
+["Sports","Easy","What is the shape of a basketball court?","Rectangular",["Circular","Triangular","Oval"],"A basketball court is rectangular."],
+["Sports","Intermediate","How long is a standard outdoor athletics track lap?","400 metres",["200 metres","800 metres","1,000 metres"],"A standard outdoor track is 400 metres per lap."],
+["Sports","Intermediate","Which country won the first FIFA World Cup in 1930?","Uruguay",["Brazil","Italy","Argentina"],"Uruguay hosted and won the inaugural tournament."],
+["Sports","Intermediate","In tennis, what score comes after 30?","40",["35","45","50"],"The standard sequence is 0, 15, 30, 40."],
+["Sports","Advanced","How many points is a free throw worth in basketball?","1",["2","3","4"],"A successful free throw counts for one point."],
+["Sports","Advanced","In chess, which piece moves in an L-shape?","Knight",["Bishop","Rook","Queen"],"The knight moves two squares in one direction and one perpendicular."],
+
+["History & Culture","Easy","Who was the first President of the United States?","George Washington",["Abraham Lincoln","John Adams","Thomas Jefferson"],"George Washington served as the first US president."],
+["History & Culture","Easy","The ancient pyramids are most famously associated with which country?","Egypt",["Greece","Mexico","India"],"Ancient Egypt is famous for its pyramids."],
+["History & Culture","Easy","Which continent is Nigeria in?","Africa",["Asia","Europe","South America"],"Nigeria is located in West Africa."],
+["History & Culture","Easy","Which instrument has black and white keys?","Piano",["Flute","Drum","Trumpet"],"A piano has a keyboard of black and white keys."],
+["History & Culture","Easy","What is the traditional Japanese garment called?","Kimono",["Sari","Kilt","Poncho"],"The kimono is a traditional Japanese garment."],
+["History & Culture","Intermediate","In which year did Nigeria gain independence?","1960",["1957","1963","1970"],"Nigeria became independent on 1 October 1960."],
+["History & Culture","Intermediate","Who wrote the play Romeo and Juliet?","William Shakespeare",["Charles Dickens","Jane Austen","Mark Twain"],"Romeo and Juliet is a tragedy by William Shakespeare."],
+["History & Culture","Intermediate","Which ancient civilisation developed democracy in Athens?","Ancient Greeks",["Romans","Persians","Phoenicians"],"Athenian democracy developed in ancient Greece."],
+["History & Culture","Advanced","Which West African empire was ruled by Mansa Musa?","Mali Empire",["Songhai Empire","Benin Empire","Ghana Empire"],"Mansa Musa was the famous 14th-century ruler of the Mali Empire."],
+["History & Culture","Advanced","The Rosetta Stone helped scholars decipher which writing system?","Egyptian hieroglyphs",["Cuneiform","Linear B","Sanskrit"],"The stone's parallel inscriptions helped unlock Egyptian hieroglyphs."]
 ];
-
-let round=[],index=0,score=0,time=20,clock=null,answered=false;
-
-function show(id){
- ["home","game","result"].forEach(x=>document.getElementById(x).classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
-}
-
-function startGame(){
- const selected=document.getElementById("category").value;
- let pool=selected==="all"?questions:questions.filter(q=>q.c===selected);
- round=[...pool].sort(()=>Math.random()-.5).slice(0,Math.min(10,pool.length));
- index=0;score=0;
- show("game");
- loadQuestion();
-}
-
-function loadQuestion(){
- answered=false;
- clearInterval(clock);
- time=20;
- const q=round[index];
- document.getElementById("progress").textContent=`Question ${index+1}/${round.length}`;
- document.getElementById("score").textContent=score;
- document.getElementById("timer").textContent=time;
- document.getElementById("question").textContent=q.q;
- document.getElementById("feedback").classList.add("hidden");
- document.getElementById("next").classList.add("hidden");
-
- const area=document.getElementById("answers");
- area.innerHTML="";
- q.a.forEach((answer,i)=>{
-  const b=document.createElement("button");
-  b.className="option";
-  b.textContent=answer;
-  b.onclick=()=>chooseAnswer(i);
-  area.appendChild(b);
- });
-
- clock=setInterval(()=>{
-  time--;
-  document.getElementById("timer").textContent=time;
-  if(time<=0) chooseAnswer(-1);
- },1000);
-}
-
-function chooseAnswer(choice){
- if(answered)return;
- answered=true;
- clearInterval(clock);
- const q=round[index];
- const buttons=document.querySelectorAll(".option");
- buttons.forEach((b,i)=>{
-  b.disabled=true;
-  if(i===q.correct)b.style.border="2px solid #25d58a";
-  if(i===choice && choice!==q.correct)b.style.border="2px solid #ff6666";
- });
- const feedback=document.getElementById("feedback");
- feedback.classList.remove("hidden");
- if(choice===q.correct){
-  score+=10;
-  feedback.textContent="Correct! +10 points. "+q.e;
-  feedback.style.background="#174d40";
- }else{
-  feedback.textContent=(choice===-1?"Time is up! ":"Not quite. ")+ "Correct answer: "+q.a[q.correct]+". "+q.e;
-  feedback.style.background="#51303a";
- }
- document.getElementById("score").textContent=score;
- document.getElementById("next").classList.remove("hidden");
-}
-
-function nextQuestion(){
- index++;
- if(index>=round.length){
-  clearInterval(clock);
-  show("result");
-  document.getElementById("finalScore").textContent=score+" / "+(round.length*10);
-  document.getElementById("message").textContent=
-   score>=80?"Excellent performance! You're a trivia star.":
-   score>=50?"Good effort! Keep improving your knowledge.":
-   "Keep practising. Your next round could be better!";
- }else loadQuestion();
-}
-
-function showHome(){
- clearInterval(clock);
- show("home");
-}
+const categories=["General Knowledge","Mathematics","Science","Technology","Sports","History & Culture"];
+let selected="General Knowledge",questions=[],index=0,score=0,correct=0,timeLeft=20,timer=null,locked=false;
+const $=id=>document.getElementById(id);
+function show(id){["setup","game","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function renderCategories(){$("categories").innerHTML=categories.map(c=>`<button class="choice ${c===selected?"selected":""}" data-cat="${c}">${c}<small>10 questions</small></button>`).join("");document.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.cat;renderCategories()}))}
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function startGame(){let level=$("difficulty").value;questions=shuffle(bank.filter(q=>q[0]===selected&&(level==="All"||q[1]===level))).slice(0,10);if(!questions.length)return;index=0;score=0;correct=0;show("game");renderQuestion()}
+function renderQuestion(){clearInterval(timer);locked=false;let q=questions[index];$("categoryLabel").textContent=q[0];$("counter").textContent=`Question ${index+1} / ${questions.length}`;$("progress").style.width=`${index/questions.length*100}%`;$("levelLabel").textContent=q[1].toUpperCase();$("question").textContent=q[2];$("feedback").textContent="Choose the best answer.";$("next").classList.add("hidden");let opts=shuffle([q[3],...q[4]]);$("answers").innerHTML=opts.map(o=>`<button class="answer">${o}</button>`).join("");[...$("answers").children].forEach(b=>b.addEventListener("click",()=>choose(b.textContent,b)));timeLeft=20;$("time").textContent=timeLeft;timer=setInterval(()=>{timeLeft--;$("time").textContent=timeLeft;if(timeLeft<=0){clearInterval(timer);choose(null,null)}},1000)}
+function choose(value,button){if(locked)return;locked=true;clearInterval(timer);let q=questions[index],right=value===q[3];if(right){score+=10;correct++}[...$("answers").children].forEach(b=>{b.disabled=true;if(b.textContent===q[3])b.classList.add("correct");else if(button&&b===button&&!right)b.classList.add("wrong")});$("feedback").textContent=(right?"Correct! +10 points. ":value===null?"Time is up. ":"Not quite. ")+`Answer: ${q[3]}. ${q[5]}`;$("next").textContent=index===questions.length-1?"See Results":"Next Question";$("next").classList.remove("hidden")}
+function finish(){clearInterval(timer);$("progress").style.width="100%";$("finalScore").textContent=`${score} / ${questions.length*10}`;$("resultMessage").textContent=score===questions.length*10?"Perfect round! Outstanding work.":score>=questions.length*7?"Excellent effort. Keep pushing!":score>=questions.length*4?"Good attempt. Every round is a chance to improve.":"Keep practising. You'll get stronger with every game.";$("resultDetail").textContent=`You answered ${correct} out of ${questions.length} questions correctly.`;show("result")}
+$("start").addEventListener("click",startGame);$("next").addEventListener("click",()=>{if(index<questions.length-1){index++;renderQuestion()}else finish()});$("again").addEventListener("click",startGame);$("home").addEventListener("click",()=>{clearInterval(timer);show("setup")});renderCategories();
 </script>
 </body>
 </html>
