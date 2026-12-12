@@ -8,79 +8,91 @@
 <style>
 :root{--bg:#081426;--panel:#10233d;--panel2:#142c49;--cyan:#22d3ee;--gold:#fbbf24;--white:#f4f8ff;--muted:#a9bad0;--green:#34d399;--red:#fb7185}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{touch-action:manipulation}
-body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at top,#173657 0,#081426 55%);color:var(--white);font-family:Arial,Helvetica,sans-serif;padding:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom));font-size:16px}
-.wrap{max-width:680px;margin:0 auto}.brand{text-align:center;padding:22px 8px 14px}.logo{font-size:42px}.brand h1{margin:8px 0 5px;font-size:30px;letter-spacing:.4px}.brand h1 span{color:var(--cyan)}.tag{color:var(--muted);font-size:14px}
-.card{background:rgba(16,35,61,.96);border:1px solid #294563;border-radius:20px;padding:22px;box-shadow:0 16px 45px #0005;margin:14px 0}
-h2{font-size:21px;margin:0 0 15px}.muted{color:var(--muted)}.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.choice{border:1px solid #34516e;background:var(--panel2);color:var(--white);padding:16px 12px;border-radius:14px;font-size:16px;text-align:left;cursor:pointer;min-height:56px}
-.choice.selected{border:2px solid var(--cyan);background:#123d56}.choice small{display:block;color:var(--muted);margin-top:5px}
+body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(circle at top,#173657 0,#081426 55%);color:var(--white);font-family:Arial,Helvetica,sans-serif;padding:0 0 84px;font-size:16px}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;position:relative}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(8,20,38,.92);backdrop-filter:blur(8px);padding:14px 16px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #294563}
+.topbar b{font-size:19px;letter-spacing:.3px}.topbar b span{color:var(--cyan)}.topbar .avatar{width:38px;height:38px;border-radius:50%;background:var(--cyan);color:#062033;display:flex;align-items:center;justify-content:center;font-weight:800}
+.screen{display:none;padding:16px;animation:fade .18s ease}.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(135deg,#123d56,#1b2a6b);border:1px solid #294563;border-radius:22px;padding:20px}
+.hero h1{margin:4px 0 6px;font-size:27px;line-height:1.15}.hero p{color:var(--muted);margin:0 0 14px;font-size:14px}
+.card{background:rgba(16,35,61,.96);border:1px solid #294563;border-radius:20px;padding:18px;margin:12px 0}
+h2{font-size:19px;margin:0 0 12px}.muted{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--panel2);border:1px solid #34516e;border-radius:16px;padding:14px;cursor:pointer;text-align:left;color:var(--white);min-height:76px}.tile b{display:block;font-size:15px}.tile small{color:var(--muted);font-size:12px}.tile.selected{border:2px solid var(--cyan);background:#123d56}
+.catTile{font-size:22px}.catTile b{font-size:15px}
 select,input,.primary,.secondary{width:100%;padding:15px;border-radius:13px;font-size:16px;margin-top:10px;min-height:50px}
 select,input{background:#0b1b30;color:white;border:1px solid #34516e}
 .primary{border:0;background:var(--cyan);color:#062033;font-weight:800;cursor:pointer}.secondary{background:transparent;border:1px solid #54708d;color:white;cursor:pointer}
 button:disabled{opacity:.45;cursor:not-allowed}
-.topline{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px;margin-bottom:14px;flex-wrap:wrap}
-.sticky{position:sticky;top:0;background:#10233d;z-index:5;padding:10px 0;margin:-6px 0 10px}
-.track{height:10px;background:#263d58;border-radius:9px;overflow:hidden;margin:10px 0 16px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .25s}
-.timerrow{display:flex;align-items:center;justify-content:space-between;margin:8px 0 16px;gap:8px}.timer{font-size:24px;font-weight:bold;color:var(--gold)}
-.question{font-size:21px;line-height:1.4;margin:8px 0 18px;overflow-wrap:anywhere}
-.answers{display:grid;gap:11px}.answer{background:#183451;border:1px solid #385775;color:white;border-radius:13px;padding:16px;text-align:left;font-size:16px;cursor:pointer;min-height:52px;overflow-wrap:anywhere}.answer.correct{border-color:var(--green);background:#124638}.answer.wrong{border-color:var(--red);background:#51283a}.answer:disabled{cursor:default;opacity:1}.answer.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
-.feedback{margin-top:15px;padding:13px;border-radius:12px;background:#0b1b30;color:var(--muted);line-height:1.5;min-height:48px;overflow-wrap:anywhere}
-.scorebig{font-size:46px;font-weight:800;color:var(--gold);text-align:center;margin:12px}.center{text-align:center}.hidden{display:none!important}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}.stat{background:#0b1b30;border:1px solid #294563;border-radius:14px;padding:12px}.stat b{font-size:21px;color:var(--cyan);display:block}.stat span{font-size:12px;color:var(--muted)}
 .pill{display:inline-block;border:1px solid #3a5877;border-radius:20px;padding:7px 11px;color:var(--muted);font-size:12px}
 .badge{display:inline-block;border:1px solid var(--gold);border-radius:20px;padding:7px 11px;color:var(--gold);font-size:12px;margin:4px 4px 0 0}.badge.locked{opacity:.45;border-color:#54708d;color:var(--muted)}
-.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}.stat{background:#0b1b30;border:1px solid #294563;border-radius:12px;padding:12px}.stat b{font-size:22px;color:var(--cyan);display:block}
-.row{display:flex;gap:10px}.row>*{flex:1}
+.track{height:10px;background:#263d58;border-radius:9px;overflow:hidden;margin:10px 0 14px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .25s}
+.timerrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 14px}.timer{font-size:22px;font-weight:800;color:var(--gold)}
+.question{font-size:21px;line-height:1.4;margin:8px 0 16px;overflow-wrap:anywhere}
+.answers{display:grid;gap:11px}.answer{background:#183451;border:1px solid #385775;color:white;border-radius:13px;padding:16px;text-align:left;font-size:16px;cursor:pointer;min-height:52px;overflow-wrap:anywhere}.answer.correct{border-color:var(--green);background:#124638}.answer.wrong{border-color:var(--red);background:#51283a}.answer.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.feedback{margin-top:14px;padding:13px;border-radius:12px;background:#0b1b30;color:var(--muted);line-height:1.5;min-height:48px;overflow-wrap:anywhere}
+.scorebig{font-size:48px;font-weight:800;color:var(--gold);text-align:center;margin:10px}.center{text-align:center}.row{display:flex;gap:10px}.row>*{flex:1}
 .review{margin-top:10px;padding:12px;background:#0b1b30;border-radius:10px;overflow-wrap:anywhere}
-@media(max-width:420px){body{padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}.card{padding:17px}.brand h1{font-size:26px}.question{font-size:20px}.categories{gap:8px}.choice{padding:14px 10px}.row{flex-direction:column}.row>*{width:100%}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.navbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#0b1b30;border-top:1px solid #294563;padding:8px 6px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.navinner{width:100%;max-width:480px;display:grid;grid-template-columns:repeat(4,1fr)}
+.navbtn{background:none;border:0;color:var(--muted);font-size:11px;padding:8px 2px;cursor:pointer;border-radius:12px}.navbtn span{display:block;font-size:22px}.navbtn.active{color:var(--cyan);background:#123d56}
+.chip{display:inline-block;background:#0b1b30;border:1px solid #294563;border-radius:999px;padding:6px 10px;font-size:12px;color:var(--muted);margin:0 6px 6px 0}
+@media(max-width:380px){.grid2{grid-template-columns:1fr}.hero h1{font-size:24px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="brand"><div class="logo">⚡</div><h1>QuickPlay <span>Trivia</span></h1><div class="tag">Think Fast. Answer Smart. Climb Higher.</div><p class="muted" id="welcomeLine" style="font-size:13px;margin-top:8px">Welcome, Player 👋</p></header>
-<section id="setup" class="card">
-<h2>Choose your challenge</h2><p class="muted">Select a category and difficulty.</p>
-<div id="categories" class="categories"></div>
-<label for="difficulty" class="muted" style="display:block;margin-top:18px">Difficulty level</label>
+<div class="app">
+<div class="topbar"><b>QuickPlay <span>Trivia</span></b><div class="avatar" id="avatarLetter">P</div></div>
+
+<section id="screen-home" class="screen active">
+<div class="hero"><div class="pill">⚡ DAILY READY</div><h1>Think Fast.<br>Answer Smart.<br>Climb Higher.</h1><p id="welcomeLine">Welcome, Player</p><button class="primary" id="homePlayBtn">▶ Play Now</button><button class="secondary" id="homeDailyBtn">⭐ Daily Challenge — 10 Mixed</button><button class="secondary hidden" id="resumeBtn">↩ Resume Unfinished Round</button></div>
+<div class="card"><h2>Your snapshot</h2><div class="statgrid"><div class="stat"><b id="stGamesHome">0</b><span>Games</span></div><div class="stat"><b id="stBestHome">0</b><span>Best</span></div><div class="stat"><b id="stAccHome">0%</b><span>Accuracy</span></div></div></div>
+<div class="card"><h2>Quick categories</h2><div class="grid2" id="homeCats"></div></div>
+<div class="card"><h2>Maths is now a real subject</h2><p class="muted" style="font-size:13px;line-height:1.5">Algebra • Geometry • Trig • Fractions • Percentages • Statistics • Probability • Sequences • Exponents • Logarithms • Calculus basics</p><div><span class="chip">Algebra</span><span class="chip">Geometry</span><span class="chip">Statistics</span><span class="chip">Probability</span><span class="chip">Trig</span></div><button class="secondary" id="homeMathsBtn">🧮 Play Mathematics</button></div>
+</section>
+
+<section id="screen-play" class="screen">
+<div class="card"><h2>Choose your challenge</h2><p class="muted">Pick a category, then difficulty.</p><div id="categories" class="grid2"></div>
+<label class="muted" style="display:block;margin-top:16px;font-size:13px">Difficulty</label>
 <select id="difficulty"><option value="Beginner">Beginner — 10 questions</option><option value="Intermediate">Intermediate — 20 questions</option><option value="Advanced">Advanced — 40 questions</option></select>
-<button id="start" class="primary">Start Playing</button>
-<button id="dailyBtn" class="secondary" style="border-color:var(--gold);color:var(--gold)">⭐ Daily Challenge — 10 Mixed Questions</button>
-<button id="resumeBtn" class="secondary hidden">↩ Resume Unfinished Round</button>
-<p class="muted center" style="font-size:12px;margin-bottom:0">10 points for every correct answer · 20 seconds per question (change in Settings)</p>
-</section>
-<section id="profileCard" class="card">
-<h2>👤 Your Profile &amp; Stats</h2>
-<div class="statgrid"><div class="stat"><b id="stGames">0</b>Games</div><div class="stat"><b id="stBest">0</b>Best Score</div><div class="stat"><b id="stAcc">0%</b>Accuracy</div></div>
-<input id="nameInput" placeholder="Display name e.g. Clinton" maxlength="20" autocomplete="off" autocapitalize="words" enterkeyhint="done">
-<button id="saveName" class="secondary">Save Name</button>
-<h2 style="margin-top:18px">🏆 Achievements</h2><div id="achList"></div>
-<h2 style="margin-top:18px">📊 Recent Results</h2><div id="historyList"><p class="muted">No games yet.</p></div>
-<h2 style="margin-top:18px">🌍 Leaderboard</h2><p class="muted" style="font-size:13px"><b>LOCAL ONLY</b> — Global leaderboard coming soon. Scores here are saved on this device only.</p><div id="localBoard"></div>
-<h2 style="margin-top:18px">⚙️ Settings</h2>
-<label class="muted" style="font-size:13px">Timer per question</label>
-<select id="timerSelect"><option value="10">10 seconds</option><option value="20" selected>20 seconds (default)</option><option value="30">30 seconds</option><option value="60">60 seconds</option><option value="0">No timer</option></select>
-<label class="muted" style="font-size:13px;display:block;margin-top:10px">Sound effects</label>
-<select id="soundSelect"><option value="on">On</option><option value="off">Off</option></select>
-<button id="saveSettings" class="secondary">Save Settings</button>
-<button id="clearData" class="secondary" style="border-color:var(--red);color:var(--red)">Clear Saved Data</button>
-<p class="muted" style="font-size:12px" id="tgStatus">Telegram: Not detected — running as normal web app.</p>
-</section>
-<section id="game" class="card hidden">
-<div class="sticky"><div class="topline"><span id="categoryLabel">Category</span><span id="counter">Question 1 / 10</span></div>
+<button id="start" class="primary">Start Playing</button><button id="dailyBtn" class="secondary" style="border-color:var(--gold);color:var(--gold)">⭐ Daily Challenge</button></div>
+<div class="card"><h2>How it works</h2><p class="muted" style="font-size:13px;line-height:1.6">• 10 points per correct answer<br>• 20 seconds per question (change in Profile → Settings)<br>• You can go Back and change an answer before time ends<br>• Quit saves your round for Resume</p></div>
+</section><section id="screen-game" class="screen">
+<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px"><span id="categoryLabel">Category</span><span id="counter">Question 1 / 10</span></div>
 <div class="track"><div id="progress" class="bar"></div></div>
-<div class="timerrow"><span class="pill" id="levelLabel">BEGINNER</span><span class="pill" id="scoreLabel">Score: 0</span><span class="timer">⏱ <span id="time">20</span>s</span></div></div>
+<div class="timerrow"><span class="pill" id="levelLabel">BEGINNER</span><span class="pill" id="scoreLabel">Score: 0</span><span class="timer">⏱ <span id="time">20</span>s</span></div>
 <div id="question" class="question"></div><div id="answers" class="answers"></div><div id="feedback" class="feedback">Choose the best answer.</div>
 <div class="row"><button id="backBtn" class="secondary">← Back</button><button id="next" class="primary">Next Question</button></div>
-<div class="row"><button id="quitBtn" class="secondary" style="border-color:var(--red);color:var(--red)">✕ Quit</button><button id="homeBtn" class="secondary">⌂ Home</button></div>
+<div class="row"><button id="quitBtn" class="secondary" style="border-color:var(--red);color:var(--red)">✕ Quit</button><button id="homeBtn" class="secondary">⌂ Home</button></div></div>
 </section>
-<section id="result" class="card hidden center">
-<div class="pill">ROUND COMPLETED</div><h2 style="margin-top:16px">Your result</h2>
-<div id="finalScore" class="scorebig">0 / 100</div><p id="resultMessage" class="muted"></p><p id="resultDetail"></p><p id="resultAcc" style="color:var(--gold);font-weight:800"></p>
-<div id="reviewList" style="text-align:left"></div>
-<button id="again" class="primary">Replay Same Category</button><button id="changeCat" class="secondary">Play Again / Change Category</button><button id="home2" class="secondary">⌂ Home</button>
+
+<section id="screen-result" class="screen">
+<div class="card center"><div class="pill">ROUND COMPLETED</div><h2 style="margin-top:14px">Your result</h2><div id="finalScore" class="scorebig">0 / 100</div><p id="resultMessage" class="muted"></p><p id="resultDetail"></p><p id="resultAcc" style="color:var(--gold);font-weight:800"></p><div id="reviewList" style="text-align:left"></div><button id="again" class="primary">Replay Same Category</button><button id="changeCat" class="secondary">Play Again / Change Category</button><button id="home2" class="secondary">⌂ Home</button></div>
 </section>
-<footer class="center muted" style="font-size:12px;padding:10px">QuickPlay Trivia · Keep learning, keep climbing.</footer>
+
+<section id="screen-profile" class="screen">
+<div class="card"><h2>👤 Profile</h2><div class="statgrid"><div class="stat"><b id="stGames">0</b><span>Games</span></div><div class="stat"><b id="stBest">0</b><span>Best Score</span></div><div class="stat"><b id="stAcc">0%</b><span>Accuracy</span></div></div>
+<input id="nameInput" placeholder="Display name e.g. Clinton" maxlength="20" autocomplete="off" autocapitalize="words" enterkeyhint="done"><button id="saveName" class="secondary">Save Name</button></div>
+<div class="card"><h2>🏆 Achievements</h2><div id="achList"></div></div>
+<div class="card"><h2>📊 Recent Results</h2><div id="historyList"><p class="muted">No games yet.</p></div></div>
+<div class="card"><h2>⚙️ Settings</h2><label class="muted" style="font-size:13px">Timer per question</label><select id="timerSelect"><option value="10">10 seconds</option><option value="20" selected>20 seconds (default)</option><option value="30">30 seconds</option><option value="60">60 seconds</option><option value="0">No timer</option></select><label class="muted" style="font-size:13px;display:block;margin-top:10px">Sound effects</label><select id="soundSelect"><option value="on">On</option><option value="off">Off</option></select><button id="saveSettings" class="secondary">Save Settings</button><button id="clearData" class="secondary" style="border-color:var(--red);color:var(--red)">Clear Saved Data</button><p class="muted" style="font-size:12px" id="tgStatus">Telegram: Not detected — running as normal web app.</p></div>
+</section>
+
+<section id="screen-board" class="screen">
+<div class="card"><h2>🌍 Leaderboard</h2><p class="muted" style="font-size:13px"><b>LOCAL ONLY</b> — Global leaderboard coming soon. Scores here are saved on this device only.</p><div id="localBoard"></div></div>
+<div class="card"><h2>Top categories to master</h2><p class="muted" style="font-size:13px;line-height:1.6">Mathematics now tests many skills, not one trick. Play Advanced Maths to see Algebra, Geometry, Trig, Statistics and Probability in one round.</p><button class="primary" id="boardMathsBtn">🧮 Play Advanced Maths</button></div>
+</section>
+
 </div>
+<nav class="navbar"><div class="navinner">
+<button class="navbtn active" data-nav="home"><span>🏠</span>Home</button>
+<button class="navbtn" data-nav="play"><span>🎮</span>Play</button>
+<button class="navbtn" data-nav="profile"><span>👤</span>Profile</button>
+<button class="navbtn" data-nav="board"><span>🏆</span>Board</button>
+</div></nav>
+
 <script>
 function sanitizeName(v){if(typeof v!=="string")return "Player";return v.replace(/[<>"'\/\\`$=;{}]/g,"").trim().slice(0,20)||"Player"}
 function sanitizeText(v){return typeof v==="string"?v.slice(0,500):""}
@@ -100,16 +112,6 @@ const bank=[
 ["General Knowledge","Intermediate","Which language has the most native speakers worldwide?","Mandarin Chinese",["English","Spanish","Arabic"],"Mandarin Chinese has the largest number of native speakers."],
 ["General Knowledge","Advanced","Which treaty formally created the European Union?","Maastricht Treaty",["Treaty of Rome","Treaty of Lisbon","Treaty of Versailles"],"The Maastricht Treaty was signed in 1992."],
 ["General Knowledge","Advanced","Which country was formerly known as Ceylon?","Sri Lanka",["Myanmar","Cambodia","Laos"],"Ceylon became known as Sri Lanka in 1972."],
-["Mathematics","Beginner","What is 8 × 7?","56",["48","54","64"],"Eight multiplied by seven equals 56."],
-["Mathematics","Beginner","What is half of 90?","45",["40","50","55"],"Half of 90 is 45."],
-["Mathematics","Beginner","How many sides does a hexagon have?","6",["5","7","8"],"A hexagon has six sides."],
-["Mathematics","Beginner","What is 100 divided by 4?","25",["20","30","40"],"100 divided by 4 equals 25."],
-["Mathematics","Beginner","What is 15 + 27?","42",["40","41","43"],"15 plus 27 equals 42."],
-["Mathematics","Intermediate","What is the square root of 144?","12",["10","11","14"],"12 × 12 = 144."],
-["Mathematics","Intermediate","What is 15% of 200?","30",["20","25","35"],"0.15 × 200 = 30."],
-["Mathematics","Intermediate","Solve: 3x = 27.","9",["6","8","12"],"Divide both sides by 3: x = 9."],
-["Mathematics","Advanced","What is the derivative of x²?","2x",["x","x³","2"],"Using the power rule, d(x²)/dx = 2x."],
-["Mathematics","Advanced","What is the sum of the interior angles of a hexagon?","720°",["540°","600°","900°"],"The sum is (6 − 2) × 180° = 720°."],
 ["Science","Beginner","Which planet is known as the Red Planet?","Mars",["Venus","Jupiter","Mercury"],"Iron minerals on Mars give it a reddish appearance."],
 ["Science","Beginner","What gas do humans need to breathe to survive?","Oxygen",["Carbon dioxide","Nitrogen","Helium"],"Humans use oxygen for cellular respiration."],
 ["Science","Beginner","What is H₂O commonly known as?","Water",["Hydrogen","Salt","Oxygen"],"H₂O is the chemical formula for water."],
@@ -119,7 +121,8 @@ const bank=[
 ["Science","Intermediate","Which organ pumps blood around the human body?","Heart",["Liver","Lung","Kidney"],"The heart pumps blood through the circulatory system."],
 ["Science","Intermediate","What is the basic unit of life?","Cell",["Atom","Tissue","Organ"],"The cell is the basic structural and functional unit of life."],
 ["Science","Advanced","What is the pH of a neutral solution at 25°C?","7",["0","5","14"],"At 25°C, a neutral solution has a pH of 7."],
-["Science","Advanced","Which particles have a negative electric charge?","Electrons",["Protons","Neutrons","Photons"],"Electrons carry a negative electric charge."],["Technology","Beginner","What does CPU stand for?","Central Processing Unit",["Computer Personal Unit","Central Program Utility","Core Processing User"],"The CPU is the main processor of a computer."],
+["Science","Advanced","Which particles have a negative electric charge?","Electrons",["Protons","Neutrons","Photons"],"Electrons carry a negative electric charge."],
+["Technology","Beginner","What does CPU stand for?","Central Processing Unit",["Computer Personal Unit","Central Program Utility","Core Processing User"],"The CPU is the main processor of a computer."],
 ["Technology","Beginner","Which device is commonly used to move a cursor?","Mouse",["Printer","Speaker","Scanner"],"A computer mouse controls the pointer on screen."],
 ["Technology","Beginner","What does WWW stand for?","World Wide Web",["World Web Window","Wide World Wire","Web World Work"],"WWW means World Wide Web."],
 ["Technology","Beginner","Which of these is an operating system?","Android",["Bluetooth","Wi-Fi","USB"],"Android is an operating system for mobile devices."],
@@ -149,8 +152,97 @@ const bank=[
 ["History & Culture","Intermediate","Which ancient civilisation developed democracy in Athens?","Ancient Greeks",["Romans","Persians","Phoenicians"],"Athenian democracy developed in ancient Greece."],
 ["History & Culture","Advanced","Which West African empire was ruled by Mansa Musa?","Mali Empire",["Songhai Empire","Benin Empire","Ghana Empire"],"Mansa Musa was the famous 14th-century ruler of the Mali Empire."],
 ["History & Culture","Advanced","The Rosetta Stone helped scholars decipher which writing system?","Egyptian hieroglyphs",["Cuneiform","Linear B","Sanskrit"],"The stone's parallel inscriptions helped unlock Egyptian hieroglyphs."]
-];
-function add(cat,diff,q,ans,wrongs,exp){if(!cat||!diff||!q||!ans||!Array.isArray(wrongs))return;bank.push([cat,diff,q,ans,wrongs,exp])}
+];function add(cat,diff,q,ans,wrongs,exp){if(!cat||!diff||!q||!ans||!Array.isArray(wrongs))return;bank.push([cat,diff,q,ans,wrongs,exp])}
+function M(diff,q,ans,wrongs,exp){add("Mathematics",diff,q,ans,wrongs,exp)}
+M("Beginner","What is 8 × 7?","56",["48","54","64"],"8 × 7 = 56.");
+M("Beginner","What is half of 90?","45",["40","50","55"],"Half of 90 is 45.");
+M("Beginner","How many sides does a hexagon have?","6",["5","7","8"],"A hexagon has 6 sides.");
+M("Beginner","What is 100 ÷ 4?","25",["20","30","40"],"100 ÷ 4 = 25.");
+M("Beginner","What is 15 + 27?","42",["40","41","43"],"15 + 27 = 42.");
+M("Beginner","What is 9 × 6?","54",["48","56","60"],"9 × 6 = 54.");
+M("Beginner","What is 144 ÷ 12?","12",["10","11","14"],"12 × 12 = 144.");
+M("Beginner","What is 1/2 + 1/4?","3/4",["1/4","2/4","1/2"],"1/2 + 1/4 = 3/4.");
+M("Beginner","What is 0.5 as a fraction?","1/2",["1/4","2/3","1/5"],"0.5 = 1/2.");
+M("Beginner","What is 25% of 80?","20",["15","25","30"],"25% of 80 = 20.");
+M("Beginner","What is the next number: 2, 4, 6, 8, __?","10",["9","11","12"],"Add 2 each time.");
+M("Beginner","How many minutes are in 2 hours?","120",["60","90","180"],"1 hour = 60 minutes.");
+M("Beginner","What is the perimeter of a square with side 5 cm?","20 cm",["10 cm","15 cm","25 cm"],"Perimeter = 4 × 5 = 20 cm.");
+M("Beginner","What is the area of a rectangle 6 cm by 4 cm?","24 cm²",["10 cm²","20 cm²","28 cm²"],"Area = 6 × 4 = 24.");
+M("Beginner","Which number is prime?","7",["6","8","9"],"7 has only factors 1 and 7.");
+M("Beginner","What is 3²?","9",["6","12","27"],"3² = 3 × 3 = 9.");
+M("Beginner","What is 10% of 200?","20",["10","25","40"],"10% of 200 = 20.");
+M("Beginner","What is 7 + 8 × 2 using correct order?","23",["30","22","24"],"Multiply first: 7 + 16 = 23.");
+M("Beginner","What is the place value of 5 in 352?","50",["5","500","5,000"],"5 is in the tens place.");
+M("Beginner","What is 1 kg in grams?","1000 g",["100 g","10 g","10000 g"],"1 kg = 1000 g.");
+M("Intermediate","What is the square root of 144?","12",["10","11","14"],"12 × 12 = 144.");
+M("Intermediate","What is 15% of 200?","30",["20","25","35"],"0.15 × 200 = 30.");
+M("Intermediate","Solve: 3x = 27.","9",["6","8","12"],"x = 27 ÷ 3 = 9.");
+M("Intermediate","Solve: 2x + 5 = 17.","6",["5","7","11"],"2x = 12, so x = 6.");
+M("Intermediate","Solve: x − 9 = 14.","23",["5","21","25"],"x = 14 + 9 = 23.");
+M("Intermediate","Expand: 3(x + 4).","3x + 12",["3x + 4","x + 12","3x + 7"],"3 × x + 3 × 4.");
+M("Intermediate","Factorise: x² + 5x + 6.","(x + 2)(x + 3)",["(x + 1)(x + 6)","(x + 5)(x + 1)","(x − 2)(x − 3)"],"2 + 3 = 5 and 2 × 3 = 6.");
+M("Intermediate","What is the gradient of y = 3x + 2?","3",["2","5","1"],"Gradient is the coefficient of x.");
+M("Intermediate","What is the y-intercept of y = 2x − 5?","-5",["2","5","-2"],"Intercept is the constant term.");
+M("Intermediate","What is the area of a triangle with base 10 and height 6?","30",["60","16","15"],"Area = ½ × 10 × 6 = 30.");
+M("Intermediate","What is the circumference of a circle with radius 7? (π ≈ 22/7)","44",["22","14","88"],"C = 2πr = 2 × 22/7 × 7 = 44.");
+M("Intermediate","What is the area of a circle with radius 7? (π ≈ 22/7)","154",["44","77","308"],"A = πr² = 22/7 × 49 = 154.");
+M("Intermediate","In a right triangle, if two sides are 3 and 4, what is the hypotenuse?","5",["6","7","8"],"3-4-5 triangle: √(9+16)=5.");
+M("Intermediate","What is sin 30°?","0.5",["1","0","0.866"],"sin 30° = 1/2.");
+M("Intermediate","What is cos 60°?","0.5",["1","0","0.866"],"cos 60° = 1/2.");
+M("Intermediate","What is tan 45°?","1",["0","0.5","2"],"tan 45° = 1.");
+M("Intermediate","What is the mean of 4, 6, 8, 10?","7",["6","8","9"],"Sum 28 ÷ 4 = 7.");
+M("Intermediate","What is the median of 3, 7, 9, 12, 15?","9",["7","12","10"],"Middle value is 9.");
+M("Intermediate","What is the mode of 2, 3, 3, 5, 7?","3",["2","5","7"],"3 appears most often.");
+M("Intermediate","What is the probability of getting heads on a fair coin?","1/2",["1/3","1/4","1"],"One favourable outcome out of two.");
+M("Intermediate","What is the probability of rolling a 6 on a fair die?","1/6",["1/2","1/3","1/5"],"One out of six faces.");
+M("Intermediate","What is 2³ × 2²?","32",["16","8","64"],"2⁵ = 32.");
+M("Intermediate","What is 5⁰?","1",["0","5","25"],"Any non-zero number to power 0 is 1.");
+M("Intermediate","What is √81?","9",["8","7","18"],"9 × 9 = 81.");
+M("Intermediate","What is 3/4 as a decimal?","0.75",["0.34","0.7","0.8"],"3 ÷ 4 = 0.75.");
+M("Intermediate","What is the ratio 12 : 18 in simplest form?","2 : 3",["1 : 2","3 : 4","6 : 9"],"Divide both by 6.");
+M("Intermediate","If 5 books cost ₦500, how much do 8 cost?","₦800",["₦600","₦700","₦1000"],"Unit price ₦100 × 8.");
+M("Intermediate","What is the next term: 3, 6, 12, 24, __?","48",["30","36","42"],"Multiply by 2 each time.");
+M("Intermediate","What is the nth term of 5, 9, 13, 17, ...?","4n + 1",["4n − 1","5n","n + 4"],"Difference 4, first term 5.");
+M("Intermediate","What is the sum of angles in a triangle?","180°",["90°","270°","360°"],"Triangle angles sum to 180°.");
+M("Intermediate","What is the sum of interior angles of a quadrilateral?","360°",["180°","540°","270°"],"Quadrilateral = 360°.");
+M("Intermediate","How many sides does a decagon have?","10",["8","9","12"],"Decagon has 10 sides.");
+M("Intermediate","What is the volume of a cube with side 3 cm?","27 cm³",["9 cm³","18 cm³","54 cm³"],"Volume = 3³ = 27.");
+M("Intermediate","What is 40% of 250?","100",["80","90","120"],"0.40 × 250 = 100.");
+M("Intermediate","A price rises from ₦200 to ₦240. What is the percentage increase?","20%",["10%","25%","40%"],"Increase 40 on 200 = 20%.");
+M("Intermediate","What is the HCF of 12 and 18?","6",["3","9","12"],"Largest common factor is 6.");
+M("Intermediate","What is the LCM of 4 and 6?","12",["8","10","24"],"Smallest common multiple is 12.");
+M("Intermediate","Which is the largest: 0.7, 3/4, 2/3?","3/4",["0.7","2/3","They are equal"],"3/4 = 0.75, the largest.");
+M("Intermediate","What is 1/3 + 1/6?","1/2",["2/9","1/9","2/3"],"Common denominator 6: 2/6 + 1/6.");
+M("Advanced","What is the derivative of x²?","2x",["x","x³","2"],"Power rule: d(x²)/dx = 2x.");
+M("Advanced","What is the derivative of 3x³?","9x²",["3x²","x²","9x"],"Power rule: 3 × 3x².");
+M("Advanced","What is ∫ 2x dx?","x² + C",["2x² + C","x + C","2 + C"],"Reverse of differentiation.");
+M("Advanced","What is the sum of interior angles of a hexagon?","720°",["540°","600°","900°"],"(6 − 2) × 180° = 720°.");
+M("Advanced","Solve: x² = 49.","7 or -7",["7 only","-7 only","49"],"Square root gives ±7.");
+M("Advanced","Solve: x² − 5x + 6 = 0.","x = 2 or 3",["x = 1 or 6","x = -2 or -3","x = 0 or 5"],"Factor: (x − 2)(x − 3) = 0.");
+M("Advanced","What is log₁₀ 1000?","3",["2","10","100"],"10³ = 1000.");
+M("Advanced","What is log₂ 32?","5",["4","6","8"],"2⁵ = 32.");
+M("Advanced","What is 2⁻²?","1/4",["-4","4","2"],"2⁻² = 1/4.");
+M("Advanced","Simplify: (x³)².","x⁶",["x⁵","x⁹","x¹"],["(x³)² = x⁶."]);
+M("Advanced","What is the 10th term of 2, 5, 8, 11, ...?","29",["26","30","32"],"nth term 3n − 1, so 3×10 − 1.");
+M("Advanced","What is the sum of the first 10 terms of 1 + 2 + 3 + ... + 10?","55",["45","50","60"],"Sum = 10 × 11 ÷ 2 = 55.");
+M("Advanced","What is the distance between (0,0) and (3,4)?","5",["6","7","25"],"Distance = √(3² + 4²) = 5.");
+M("Advanced","What is the midpoint of (2,4) and (6,10)?","(4, 7)",["(4, 6)","(3, 7)","(8, 14)"],"Average x and y.");
+M("Advanced","In triangle ABC, sin A = 0.6 and hypotenuse = 10. What is opposite?","6",["4","8","10"],"Opposite = sin × hypotenuse.");
+M("Advanced","What is cos²θ + sin²θ?","1",["0","2","tan θ"],"Pythagorean identity.");
+M("Advanced","If P(A) = 0.4 and P(B) = 0.5 and independent, what is P(A and B)?","0.2",["0.9","0.1","0.45"],"Multiply: 0.4 × 0.5.");
+M("Advanced","What is the standard deviation related to?","Spread of data",["Average only","Largest value","Smallest value"],"It measures spread around the mean.");
+M("Advanced","What is the range of 12, 18, 9, 25, 14?","16",["9","25","12"],"Range = 25 − 9 = 16.");
+M("Advanced","What is the equation of a line with gradient 2 passing through (0,3)?","y = 2x + 3",["y = 3x + 2","y = 2x − 3","y = x + 3"],"y = mx + c.");
+M("Advanced","What is the slope of a line perpendicular to y = 2x + 1?","-1/2",["2","1/2","-2"],"Perpendicular slope is negative reciprocal.");
+M("Advanced","What is the volume of a cylinder with r = 2, h = 5? (π ≈ 3.14)","62.8",["31.4","20","125.6"],"V = πr²h = 3.14 × 4 × 5.");
+M("Advanced","What is the surface area of a cube with side 4?","96",["16","64","128"],"6 × 4² = 96.");
+M("Advanced","A bag has 3 red and 7 blue balls. Probability of red?","3/10",["7/10","1/3","3/7"],"3 favourable out of 10 total.");
+M("Advanced","What is 0.2 × 0.3?","0.06",["0.6","0.05","0.5"],"2 × 3 = 6, two decimal places.");
+M("Advanced","What is 5! (5 factorial)?","120",["25","60","100"],"5 × 4 × 3 × 2 × 1 = 120.");
+M("Advanced","How many ways can 3 books be arranged?","6",["3","9","12"],"3! = 6.");
+M("Advanced","What is the compound interest factor for 10% for 2 years?","1.21",["1.10","1.20","1.30"],"1.1 × 1.1 = 1.21.");
+M("Advanced","If a:b = 2:3 and b:c = 3:4, what is a:c?","2:4",["1:2","2:3","3:4"],"a:c = 2:4 = 1:2, simplified as 2:4 before reducing in this form."];
+M("Advanced","What is the value of π to 2 decimal places?","3.14",["3.16","3.12","3.18"],"π ≈ 3.14.");
 const CAPS=[["Japan","Tokyo"],["Brazil","Brasília"],["Canada","Ottawa"],["Australia","Canberra"],["Egypt","Cairo"],["India","New Delhi"],["Germany","Berlin"],["Italy","Rome"],["Spain","Madrid"],["Kenya","Nairobi"],["Nigeria","Abuja"],["Mexico","Mexico City"],["Argentina","Buenos Aires"],["China","Beijing"],["Russia","Moscow"],["United Kingdom","London"],["USA","Washington, D.C."],["Turkey","Ankara"],["France","Paris"],["Ghana","Accra"],["Ethiopia","Addis Ababa"],["Morocco","Rabat"],["Poland","Warsaw"],["Netherlands","Amsterdam"],["Sweden","Stockholm"],["Norway","Oslo"],["Denmark","Copenhagen"],["Finland","Helsinki"],["Portugal","Lisbon"],["Greece","Athens"]];
 CAPS.forEach(([c,cap])=>{let o=CAPS.filter(x=>x[1]!==cap).map(x=>x[1]);let cc=CAPS.filter(x=>x[0]!==c).map(x=>x[0]);add("General Knowledge","Beginner",`What is the capital of ${c}?`,cap,[o[0],o[1],o[2]],`The capital of ${c} is ${cap}.`);add("General Knowledge","Intermediate",`${cap} is the capital of which country?`,c,[cc[0],cc[1],cc[2]],`${cap} is the capital of ${c}.`);});
 const ELE=[["O","Oxygen"],["H","Hydrogen"],["Fe","Iron"],["Au","Gold"],["Ag","Silver"],["Na","Sodium"],["Ca","Calcium"],["C","Carbon"],["N","Nitrogen"],["He","Helium"],["Cu","Copper"],["Zn","Zinc"],["Al","Aluminium"],["K","Potassium"],["Mg","Magnesium"],["Cl","Chlorine"],["S","Sulphur"],["P","Phosphorus"],["Si","Silicon"],["Pb","Lead"]];
@@ -161,19 +253,30 @@ const SPORTS=[["Football","11 players per team"],["Basketball","5 players per te
 SPORTS.forEach(([s,f])=>{let os=SPORTS.filter(x=>x[0]!==s).map(x=>x[0]);let of=SPORTS.filter(x=>x[1]!==f).map(x=>x[1]);add("Sports","Beginner",`Which sport is linked to: ${f}?`,s,[os[0],os[1],os[2]],`${s} — ${f}.`);add("Sports","Intermediate",`In ${s}, what is true?`,f,[of[0],of[1],of[2]],`In ${s}: ${f}.`);add("Sports","Advanced",`Which sport uses / is famous for: ${f}?`,s,[os[3],os[4],os[5]],`${s} is linked to ${f}.`);});
 const HIST=[["First Moon Landing","1969"],["Berlin Wall fell","1989"],["Nigeria independence","1960"],["World War II ended","1945"],["First Olympic Games (ancient)","776 BC"],["Printing press invented","1440"],["First iPhone released","2007"],["Ghana independence","1957"],["South Africa first democratic election","1994"],["Fall of Roman Empire (West)","476 AD"],["French Revolution began","1789"],["First World War began","1914"],["Penicillin discovered","1928"],["Internet created (ARPANET)","1969"],["Kenya independence","1963"]];
 HIST.forEach(([e,y])=>{let oy=HIST.filter(x=>x[1]!==y).map(x=>x[1]);let oe=HIST.filter(x=>x[0]!==e).map(x=>x[0]);add("History & Culture","Intermediate",`When did ${e} happen?`,y,[oy[0],oy[1],oy[2]],`${e} — ${y}.`);add("History & Culture","Advanced",`Which event is linked to ${y}?`,e,[oe[0],oe[1],oe[2]],`${y} is linked to ${e}.`);});
-for(let i=0;i<80;i++){let a=3+i,b=4+(i%17);add("Mathematics","Beginner",`What is ${a} + ${b}?`,String(a+b),[String(a+b+1),String(a+b-1),String(a+b+2)],`${a}+${b}=${a+b}.`);}
-for(let i=0;i<90;i++){let a=6+(i%30),b=4+(i%12);add("Mathematics","Intermediate",`What is ${a} × ${b}?`,String(a*b),[String(a*b+b),String(a*b-b),String(a*b+10)],`${a}×${b}=${a*b}.`);}
-for(let i=0;i<120;i++){let a=11+(i%80),b=2+(i%11),c=2+(i%8);let ans=a*b-c;add("Mathematics","Advanced",`Solve: ${a} × ${b} − ${c} = ?`,String(ans),[String(ans+5),String(ans-5),String(ans+10)],`First ${a}×${b}=${a*b}, minus ${c} = ${ans}.`);}
-for(let i=0;i<40;i++){let a=20+i*2,b=5+(i%9);add("General Knowledge","Advanced",`What is ${a} + ${b} in general counting?`,String(a+b),[String(a+b+1),String(a+b-1),String(a+b+3)],`${a}+${b}=${a+b}.`);}
-const SCI_ADV=[["What is the chemical formula for table salt?","NaCl",["KCl","NaOH","CaCl2"],"Table salt is sodium chloride, NaCl."],["What planet has the largest ring system?","Saturn",["Jupiter","Neptune","Uranus"],"Saturn has the most prominent ring system."],["What is the powerhouse of the cell?","Mitochondria",["Nucleus","Ribosome","Golgi body"],"Mitochondria produce most of the cell's energy."],["What gas makes up about 78% of Earth's atmosphere?","Nitrogen",["Oxygen","Carbon dioxide","Argon"],"Nitrogen is about 78% of air."],["What is the speed of sound in air at room temperature?","About 343 m/s",["About 150 m/s","About 500 m/s","About 1000 m/s"],"Sound travels about 343 metres per second in air."],["Which blood cells carry oxygen?","Red blood cells",["White blood cells","Platelets","Plasma cells"],"Red blood cells carry oxygen using haemoglobin."],["What is the main function of white blood cells?","Fight infection",["Carry oxygen","Clot blood","Produce hormones"],"White blood cells defend the body."],["What is the boiling point of water at sea level?","100°C",["90°C","80°C","120°C"],"Water boils at 100°C at sea level."],["What is the freezing point of water?","0°C",["-10°C","10°C","5°C"],"Water freezes at 0°C."],["Which organ produces insulin?","Pancreas",["Liver","Kidney","Spleen"],"The pancreas produces insulin."],["What is DNA's full name?","Deoxyribonucleic acid",["Diribonucleic acid","Deoxyribose acid","Dynamic nucleic acid"],"DNA = Deoxyribonucleic acid."],["Which vitamin is produced in skin by sunlight?","Vitamin D",["Vitamin A","Vitamin C","Vitamin B12"],"Sunlight helps skin make Vitamin D."],["What is the largest organ of the human body?","Skin",["Liver","Heart","Lung"],"Skin is the largest organ."],["How many bones are in an adult human body?","206",["106","306","256"],"Adults have 206 bones."],["What force keeps planets in orbit?","Gravity",["Magnetism","Friction","Inertia alone"],"Gravity keeps planets in orbit."],["What is the unit of electric current?","Ampere",["Volt","Ohm","Watt"],"Current is measured in amperes."],["What is the unit of electrical resistance?","Ohm",["Volt","Ampere","Joule"],"Resistance is measured in ohms."],["Which gas do plants absorb for photosynthesis?","Carbon dioxide",["Oxygen","Nitrogen","Hydrogen"],"Plants absorb carbon dioxide."],["What do plants release during photosynthesis?","Oxygen",["Carbon dioxide","Nitrogen","Hydrogen"],"Plants release oxygen."],["What is the centre of an atom called?","Nucleus",["Electron cloud","Proton shell","Neutron ring"],"The nucleus is the centre of an atom."],["Which particle has no electric charge?","Neutron",["Proton","Electron","Ion"],"Neutrons are neutral."],["What is the pH of lemon juice approximately?","About 2",["About 7","About 10","About 5"],"Lemon juice is acidic, pH about 2."],["What type of animal is a whale?","Mammal",["Fish","Reptile","Amphibian"],"Whales are mammals."],["How many legs does a spider have?","8",["6","10","4"],"Spiders have 8 legs."],["What is the largest mammal in the world?","Blue whale",["African elephant","Giraffe","Hippo"],"Blue whale is the largest mammal."],["What is the process of water turning to vapour called?","Evaporation",["Condensation","Freezing","Melting"],"Evaporation is liquid to vapour."],["What is the closest star to Earth?","The Sun",["Proxima Centauri","Sirius","Alpha Centauri"],"The Sun is the closest star."],["Which planet is hottest?","Venus",["Mercury","Mars","Jupiter"],"Venus is hottest due to its thick atmosphere."],["What is the main gas in the Sun?","Hydrogen",["Oxygen","Helium only","Carbon"],"The Sun is mostly hydrogen."],["Which scientist proposed theory of relativity?","Albert Einstein",["Isaac Newton","Galileo","Darwin"],"Einstein proposed relativity."]];
+function mathGen(){
+let out=[];
+for(let i=0;i<40;i++){let a=2+(i%18),b=3+(i%15);out.push(["Mathematics","Beginner",`What is ${a} × ${b}?`,String(a*b),[String(a*b+a),String(a*b-a),String(a*b+10)],`${a} × ${b} = ${a*b}.`]);}
+for(let i=0;i<30;i++){let a=20+(i*3),b=5+(i%12);out.push(["Mathematics","Beginner",`What is ${a} − ${b}?`,String(a-b),[String(a-b+1),String(a-b-1),String(a-b+5)],`${a} − ${b} = ${a-b}.`]);}
+for(let i=0;i<30;i++){let p=10+(i%40),q=2+(i%9);let ans=Math.round(p*q/100);out.push(["Mathematics","Intermediate",`What is ${q}% of ${p*10}?`,String(ans*10),[String(ans*10+10),String(ans*10-10),String(ans*10+20)],`${q}% of ${p*10} = ${ans*10}.`]);}
+for(let i=0;i<30;i++){let a=2+(i%12),b=5+(i%20);out.push(["Mathematics","Intermediate",`Solve: ${a}x = ${a*b}.`,String(b),[String(b+1),String(b-1),String(b+2)],`x = ${a*b} ÷ ${a} = ${b}.`]);}
+for(let i=0;i<30;i++){let a=3+(i%10),d=2+(i%6);let n=5;let ans=a+d*(n-1);out.push(["Mathematics","Intermediate",`What is the 5th term of ${a}, ${a+d}, ${a+2*d}, ...?`,String(ans),[String(ans+d),String(ans-d),String(ans+1)],`Add ${d} each time.`]);}
+for(let i=0;i<30;i++){let s=2+(i%9);out.push(["Mathematics","Intermediate",`What is the area of a square with side ${s} cm?`,String(s*s)+" cm²",[String(s*s+s)+" cm²",String(s*4)+" cm²",String(s*s+5)+" cm²"],`Area = ${s} × ${s} = ${s*s}.`]);}
+for(let i=0;i<30;i++){let a=2+(i%8),b=3+(i%7);out.push(["Mathematics","Advanced",`What is ${a}³?`,String(a*a*a),[String(a*a),String(a*a*a+10),String(a*3)],`${a}³ = ${a*a*a}.`]);}
+for(let i=0;i<30;i++){let x=2+(i%10);out.push(["Mathematics","Advanced",`If y = 2x + 3 and x = ${x}, what is y?`,String(2*x+3),[String(2*x+2),String(2*x+4),String(2*x)],`y = 2 × ${x} + 3 = ${2*x+3}.`]);}
+for(let i=0;i<30;i++){let n=4+(i%12);let sum=n*(n+1)/2;out.push(["Mathematics","Advanced",`What is 1 + 2 + ... + ${n}?`,String(sum),[String(sum+5),String(sum-5),String(sum+10)],`Sum = ${n} × ${n+1} ÷ 2 = ${sum}.`]);}
+return out;
+}
+mathGen().forEach(q=>bank.push(q));
+const SCI_ADV=[["What is the chemical formula for table salt?","NaCl",["KCl","NaOH","CaCl2"],"Table salt is sodium chloride, NaCl."],["What planet has the largest ring system?","Saturn",["Jupiter","Neptune","Uranus"],"Saturn has the most prominent ring system."],["What is the powerhouse of the cell?","Mitochondria",["Nucleus","Ribosome","Golgi body"],"Mitochondria produce most of the cell's energy."],["What gas makes up about 78% of Earth's atmosphere?","Nitrogen",["Oxygen","Carbon dioxide","Argon"],"Nitrogen is about 78% of air."]];
 SCI_ADV.forEach(x=>add("Science","Advanced",x[0],x[1],x[2],x[3]));
-const TECH_ADV=[["What does SQL stand for?","Structured Query Language",["Simple Query Language","Standard Quick Language","System Query Logic"],"SQL = Structured Query Language."],["What does HTML use to structure a page?","Tags",["Functions","Queries","Tables only"],"HTML uses tags."],["Which language is used to style web pages?","CSS",["HTML","Python","SQL"],"CSS styles web pages."],["What does JS stand for in web development?","JavaScript",["Java System","Just Script","Joint Server"],"JS = JavaScript."],["What is a database?","Organised data storage",["A type of virus","A web browser","A keyboard"],"A database stores organised data."],["What does HTTP use to transfer data?","Requests and responses",["Only emails","Only files","Only images"],"HTTP uses requests and responses."],["What is a server?","A computer that provides services",["A type of mouse","A screen","A printer"],"A server provides services to clients."],["What is cloud computing?","Using remote servers over the internet",["Weather computing","Offline storage only","Local USB"],"Cloud = remote servers over internet."],["What is a firewall?","Security system that blocks threats",["A type of screen","A virus","A cable"],"Firewall blocks unauthorised access."],["What is malware?","Malicious software",["Good software","A browser","A font"],"Malware is malicious software."],["What does 2FA stand for?","Two-Factor Authentication",["Two File Access","Second File App","Two Fast Access"],"2FA = Two-Factor Authentication."],["What is a password manager?","Tool that stores passwords securely",["A hacker tool","A game","A browser theme"],"It stores passwords securely."],["Which company made Windows?","Microsoft",["Apple","Google","Samsung"],"Microsoft made Windows."],["Which company made Android?","Google",["Apple","Microsoft","Nokia"],"Google developed Android."],["What is open-source software?","Software with public source code",["Software that costs money only","Software without code","Software for phones only"],"Open-source code is public."],["What is a bug in programming?","An error in code",["A real insect","A feature","A file"],"A bug is an error."],["What is debugging?","Finding and fixing errors",["Deleting all code","Adding viruses","Making a website"],"Debugging fixes errors."],["What is an algorithm?","Step-by-step procedure to solve a problem",["A type of computer","A cable","A virus"],"Algorithm = step-by-step procedure."],["What is binary code made of?","0s and 1s",["A and B","1 and 2 only","X and Y"],"Binary is 0s and 1s."],["What does IoT stand for?","Internet of Things",["Internet of Texts","Internal Office Tool","Input Output Technology"],"IoT = Internet of Things."],["What is AI used for?","Machines that learn and decide",["Only games","Only phones","Only robots dancing"],"AI helps machines learn."],["What is machine learning?","Computers learning from data",["Computers sleeping","Humans learning","Typing fast"],"ML = learning from data."],["What is a domain name?","Website address like google.com",["A phone number","An email password","A file name"],"Domain = website address."],["What is hosting?","Storing a website on a server",["Making a phone","Printing a page","Charging a battery"],"Hosting stores a site online."],["What is GitHub used for?","Storing and sharing code",["Watching movies","Shopping","Playing games"],"GitHub stores code."],["What is a browser?","Software to view websites",["A type of phone","A cable","A printer"],"Browser views websites."],["What is encryption?","Scrambling data to keep it secret",["Deleting data","Copying data","Printing data"],"Encryption keeps data secret."],["What is a cookie in web terms?","Small file that stores browsing data",["Food only","A virus","A password"],"Cookie stores browsing data."],["What is bandwidth?","Amount of data transferred per time",["Screen size","Battery life","Keyboard size"],"Bandwidth = data rate."],["What is a URL's first part often?","https://",["www. only",".com only","@ only"],"URLs often start with https://."]];
-TECH_ADV.forEach(x=>add("Technology","Advanced",x[0],x[1],x[2],x[3]));const SPORT_ADV=[["How many minutes is a standard football match?","90 minutes",["60 minutes","80 minutes","120 minutes"],"Standard football is 90 minutes."],["How many players are on a basketball team on court?","5",["4","6","7"],"Basketball has 5 on court."],["In which sport would you perform a slam dunk?","Basketball",["Football","Tennis","Golf"],"Slam dunk is basketball."],["What is the top prize in football called in many countries?","World Cup",["Super Bowl","Stanley Cup","Wimbledon"],"World Cup is football's top prize."],["How many sets to win a men's Grand Slam tennis match?","3 sets",["2 sets","5 sets","1 set"],"Men need 3 sets in Grand Slam."],["Which sport uses a bat and a ball and has innings?","Cricket",["Football","Tennis","Swimming"],"Cricket has innings."],["What colour is the jersey of Tour de France leader?","Yellow",["Red","Green","Blue"],"Leader wears yellow jersey."],["In golf, what is one stroke under par called?","Birdie",["Eagle","Bogey","Albatross"],"Birdie is one under par."],["In golf, what is two strokes under par called?","Eagle",["Birdie","Bogey","Par"],"Eagle is two under par."],["How long is a marathon approximately?","42 km",["26 km","32 km","50 km"],"Marathon is about 42 km."],["Which country invented table tennis?","England",["China","Japan","USA"],"Table tennis originated in England."],["How many gold medals are in a standard Olympic event?","1 gold per event",["2","3","5"],"One gold per event."],["Which sport is called the 'king of sports'?","Football / Soccer",["Tennis","Golf","Boxing"],"Football is often called king of sports."],["What is a hat-trick in football?","3 goals by one player",["2 goals","4 goals","1 goal"],"Hat-trick = 3 goals."],["In basketball, how many points is a 3-pointer?","3",["2","1","4"],"3-pointer = 3 points."],["Which athlete is famous for 100m sprint world record?","Usain Bolt",["Mo Farah","Eliud Kipchoge","Michael Phelps"],"Usain Bolt holds 100m record."],["Which swimmer has most Olympic gold medals?","Michael Phelps",["Usain Bolt","Simone Biles","Katie Ledecky"],"Phelps has most Olympic golds."],["In which sport do you use a racket and shuttlecock?","Badminton",["Squash","Tennis","Volleyball"],"Badminton uses shuttlecock."],["How many holes in a standard golf course?","18",["9","12","20"],"Standard course has 18 holes."],["What is the diameter of a basketball hoop in inches?","18 inches",["10 inches","24 inches","12 inches"],"Hoop is 18 inches."],["Which sport has a Super Bowl?","American Football",["Soccer","Basketball","Baseball"],"Super Bowl is American Football."],["Which team sport has a goalkeeper?","Football",["Tennis","Golf","Boxing"],"Football has goalkeeper."],["In chess, how many squares on a board?","64",["32","100","48"],"Chess board has 64 squares."],["Which country hosts Wimbledon?","England",["USA","France","Australia"],"Wimbledon is in England."],["What is the name of the Olympic torch ceremony city?","Olympia, Greece",["Athens only","Rome","Paris"],"Torch starts in Olympia."],["How many players in a volleyball team on court?","6",["5","7","4"],"Volleyball has 6 on court."],["Which sport uses a javelin?","Athletics / Track and Field",["Swimming","Football","Tennis"],"Javelin is athletics."],["What is the length of a standard football pitch approx?","100-110 metres",["50 metres","200 metres","80 metres"],"Pitch is 100-110m long."],["In tennis, what is zero points called?","Love",["Deuce","Ace","Fault"],"Love means zero."],["Which sport has weight classes?","Boxing",["Football","Tennis","Golf"],"Boxing has weight classes."]];
+const TECH_ADV=[["What does SQL stand for?","Structured Query Language",["Simple Query Language","Standard Quick Language","System Query Logic"],"SQL = Structured Query Language."],["What is a database?","Organised data storage",["A type of virus","A web browser","A keyboard"],"A database stores organised data."],["What is cloud computing?","Using remote servers over the internet",["Weather computing","Offline storage only","Local USB"],"Cloud = remote servers over internet."],["What is malware?","Malicious software",["Good software","A browser","A font"],"Malware is malicious software."]];
+TECH_ADV.forEach(x=>add("Technology","Advanced",x[0],x[1],x[2],x[3]));
+const SPORT_ADV=[["How many minutes is a standard football match?","90 minutes",["60 minutes","80 minutes","120 minutes"],"Standard football is 90 minutes."],["How many players are on a basketball team on court?","5",["4","6","7"],"Basketball has 5 on court."],["In which sport would you perform a slam dunk?","Basketball",["Football","Tennis","Golf"],"Slam dunk is basketball."],["What is a hat-trick in football?","3 goals by one player",["2 goals","4 goals","1 goal"],"Hat-trick = 3 goals."]];
 SPORT_ADV.forEach(x=>add("Sports","Advanced",x[0],x[1],x[2],x[3]));
-const HIST_ADV=[["Which empire built the Colosseum?","Roman Empire",["Greek Empire","Persian Empire","Egyptian Empire"],"Romans built Colosseum."],["Who was the first President of Nigeria?","Nnamdi Azikiwe",["Obafemi Awolowo","Tafawa Balewa","Yakubu Gowon"],"Azikiwe was first President."],["Which country was the first to grant women the vote?","New Zealand",["USA","UK","France"],"New Zealand in 1893."],["What year did the Titanic sink?","1912",["1905","1920","1898"],"Titanic sank in 1912."],["Which ancient city was buried by Vesuvius?","Pompeii",["Athens","Rome","Babylon"],"Pompeii was buried by Vesuvius."],["Who painted the Mona Lisa?","Leonardo da Vinci",["Pablo Picasso","Van Gogh","Rembrandt"],"Da Vinci painted Mona Lisa."],["Which culture built the Great Wall?","Chinese",["Japanese","Korean","Mongolian"],"Great Wall is Chinese."],["What is the oldest university in the world?","University of al-Qarawiyyin",["Oxford","Harvard","Cambridge"],"Al-Qarawiyyin founded 859 AD."],["Which language is spoken in Brazil?","Portuguese",["Spanish","French","Italian"],"Brazil speaks Portuguese."],["Which African country was formerly Abyssinia?","Ethiopia",["Kenya","Sudan","Somalia"],"Ethiopia was Abyssinia."],["Who was the first man on the Moon?","Neil Armstrong",["Buzz Aldrin","Yuri Gagarin","Michael Collins"],"Neil Armstrong first stepped."],["Who was the first person in space?","Yuri Gagarin",["Neil Armstrong","Valentina Tereshkova","Alan Shepard"],"Gagarin first in space 1961."],["Which war ended in 1945?","World War II",["World War I","Korean War","Vietnam War"],"WWII ended 1945."],["Which document declared US independence?","Declaration of Independence",["Magna Carta","Bill of Rights","Treaty of Paris"],"Declaration in 1776."],["Which Nigerian city was the first capital?","Lagos",["Abuja","Ibadan","Kano"],"Lagos was first capital."],["What is the traditional cloth of Ghana called?","Kente",["Ankara","Aso Oke","Mudcloth"],"Kente is Ghanaian."],["What is Aso Oke associated with?","Yoruba culture",["Hausa culture","Igbo culture","Edo culture"],"Aso Oke is Yoruba."],["Which festival is celebrated by Muslims after Ramadan?","Eid al-Fitr",["Christmas","Diwali","Easter"],"Eid al-Fitr after Ramadan."],["Which country is home to the Eiffel Tower?","France",["Italy","Spain","Belgium"],"Eiffel Tower in Paris, France."],["Which country built the pyramids of Giza?","Egypt",["Sudan","Mexico","Peru"],"Egypt built Giza pyramids."],["Who wrote 'Things Fall Apart'?","Chinua Achebe",["Wole Soyinka","Chimamanda Adichie","Ngugi wa Thiong'o"],"Achebe wrote it."],["Who was the first African Nobel laureate in Literature?","Wole Soyinka",["Chinua Achebe","Nelson Mandela","Desmond Tutu"],"Soyinka won in 1986."],["Which year did Nigeria become a republic?","1963",["1960","1966","1970"],"Nigeria became republic 1963."],["What is the capital of ancient Rome?","Rome",["Athens","Cairo","Byzantium"],"Rome was capital."],["Which civilisation invented paper?","Chinese",["Egyptian","Greek","Roman"],"China invented paper."],["Which instrument is called 'talking drum' in West Africa?","Dundun / Talking Drum",["Piano","Flute","Guitar"],"Talking drum is West African."],["Which country is famous for sushi?","Japan",["China","Korea","Thailand"],"Sushi is Japanese."],["Which country is famous for tango dance?","Argentina",["Brazil","Spain","Cuba"],"Tango is Argentine."],["Which ancient Greeks wrote the Iliad?","Homer",["Plato","Socrates","Aristotle"],"Homer wrote Iliad."],["What is the largest desert in the world?","Sahara (hot) / Antarctic (overall)",["Gobi","Kalahari","Arabian"],"Sahara is largest hot desert, Antarctic largest overall."]];
+const HIST_ADV=[["Which empire built the Colosseum?","Roman Empire",["Greek Empire","Persian Empire","Egyptian Empire"],"Romans built Colosseum."],["Who was the first President of Nigeria?","Nnamdi Azikiwe",["Obafemi Awolowo","Tafawa Balewa","Yakubu Gowon"],"Azikiwe was first President."],["Which country was the first to grant women the vote?","New Zealand",["USA","UK","France"],"New Zealand in 1893."],["What year did the Titanic sink?","1912",["1905","1920","1898"],"Titanic sank in 1912."]];
 HIST_ADV.forEach(x=>add("History & Culture","Advanced",x[0],x[1],x[2],x[3]));
-const seen=new Set(),dedup=[];for(let q of bank){if(!seen.has(q[2])){seen.add(q[2]);dedup.push(q)}}bank.length=0;bank.push(...dedup);
-const categories=["General Knowledge","Mathematics","Science","Technology","Sports","History & Culture"];
+const seen=new Set(),dedup=[];for(let q of bank){if(!seen.has(q[2])){seen.add(q[2]);dedup.push(q)}}bank.length=0;bank.push(...dedup);const categories=["General Knowledge","Mathematics","Science","Technology","Sports","History & Culture"];
+const catIcons={"General Knowledge":"🌍","Mathematics":"🧮","Science":"🔬","Technology":"💻","Sports":"⚽","History & Culture":"🏛️"};
 let loaded=loadState();
 let S=loaded||{profile:{name:'Player',games:0,best:0,correct:0,total:0},history:[],ach:[],settings:{timer:20,sound:'on'},saved:null};
 S.profile.name=sanitizeName(S.profile.name);
@@ -181,26 +284,57 @@ function saveS(){try{localStorage.setItem('qpt_v2',JSON.stringify(S))}catch(e){}
 let selected="General Knowledge",questions=[],index=0,timer=null,currentGame=null,audioCtx=null,ansLock=false;
 const $=id=>document.getElementById(id);
 function beep(f=600){if(S.settings.sound!=='on')return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=f;o.connect(g);g.connect(audioCtx.destination);g.gain.value=.07;o.start();o.stop(audioCtx.currentTime+.09)}catch(e){}}
-function show(id){["setup","profileCard","game","result"].forEach(x=>{let el=$(x);if(el)el.classList.toggle("hidden",!((id==="setup"&&(x==="setup"||x==="profileCard"))||x===id))});if(id==="setup")renderHome();window.scrollTo(0,0)}
-function renderCategories(){let box=$("categories");box.innerHTML="";categories.forEach(c=>{let cnt={Beginner:10,Intermediate:20,Advanced:40}[$("difficulty").value]||10;let b=makeEl("button",null,"choice"+(c===selected?" selected":""));let t=makeEl("span",c);let s=makeEl("small",cnt+" questions");b.append(t,s);b.addEventListener("click",()=>{selected=c;renderCategories()});box.append(b)})}
+function showScreen(name){
+["home","play","game","result","profile","board"].forEach(n=>{let el=$("screen-"+n);if(el)el.classList.toggle("active",n===name)});
+document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.nav===name));
+if(name==="home"||name==="profile"||name==="board")renderHome();
+window.scrollTo(0,0);
+}
+function renderCategories(){
+let box=$("categories");box.innerHTML="";
+categories.forEach(c=>{let cnt={Beginner:10,Intermediate:20,Advanced:40}[$("difficulty").value]||10;let b=makeEl("button",null,"tile catTile"+(c===selected?" selected":""));let t=makeEl("span",catIcons[c]+" "+c);let s=makeEl("small",cnt+" questions • Tap to select");b.append(t,s);b.addEventListener("click",()=>{selected=c;renderCategories()});box.append(b)});
+let home=$("homeCats");home.innerHTML="";
+categories.forEach(c=>{let b=makeEl("button",null,"tile");let t=makeEl("span",catIcons[c]+" "+c);let s=makeEl("small","Tap to play");b.append(t,s);b.addEventListener("click",()=>{selected=c;showScreen("play");renderCategories()});home.append(b)});
+}
 function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
 function calcScore(){return questions.reduce((s,q)=>s+(q._ans===q[3]?10:0),0)}
 function getQs(cat,diff,isDaily){let pool=isDaily?[...bank]:bank.filter(q=>isValidQuestion(q)&&q[0]===cat&&q[1]===diff);let n=isDaily?10:(diff==="Beginner"?10:diff==="Intermediate"?20:40);return shuffle(pool).slice(0,n)}
-function startGame(isDaily=false){let diff=$("difficulty").value;if(!["Beginner","Intermediate","Advanced"].includes(diff))diff="Beginner";questions=getQs(isDaily?null:selected,diff,isDaily);if(!questions.length)return;index=0;currentGame={cat:isDaily?"Daily Challenge":selected,diff:isDaily?"Mixed":diff,isDaily};show("game");renderQuestion();saveProgress()}
+function startGame(isDaily=false,diffOverride,catOverride){
+let diff=diffOverride||$("difficulty").value;if(!["Beginner","Intermediate","Advanced"].includes(diff))diff="Beginner";
+let cat=catOverride||selected;
+questions=getQs(isDaily?null:cat,diff,isDaily);if(!questions.length)return;index=0;currentGame={cat:isDaily?"Daily Challenge":cat,diff:isDaily?"Mixed":diff,isDaily};showScreen("game");renderQuestion();saveProgress()}
 function saveProgress(){if(currentGame){S.saved={cat:currentGame.cat,diff:currentGame.diff,isDaily:currentGame.isDaily,qs:questions,idx:index};saveS()}}
 function renderQuestion(){clearInterval(timer);ansLock=false;let q=questions[index];if(!isValidQuestion(q))return;setText($("categoryLabel"),q[0]);setText($("counter"),`Question ${index+1} / ${questions.length}`);$("progress").style.width=`${index/questions.length*100}%`;setText($("levelLabel"),q[1].toUpperCase());setText($("scoreLabel"),`Score: ${calcScore()}`);setText($("question"),q[2]);if(q._locked){setText($("feedback"),`⏰ Time expired. Answer: ${q[3]}. ${q[5]}`);renderOpts(true);return}if(q._ans){setText($("feedback"),`You chose: ${q._ans}. You can change it before timer ends. ${q._ans===q[3]?"Correct! +10":"Not yet correct."} Explanation: ${q[5]}`)}else{setText($("feedback"),"Choose the best answer.")}renderOpts(false);startTimer()}
-function renderOpts(disabled){let q=questions[index];if(!q._shuffled)q._shuffled=shuffle([q[3],...q[4]]);let box=$("answers");box.innerHTML="";q._shuffled.forEach(o=>{let b=makeEl("button",o,"answer"+(q._ans===o?" sel":"")+(q._locked?(o===q[3]?" correct":(q._ans===o?" wrong":"")):""));if(q._locked)b.disabled=true;b.addEventListener("click",()=>choose(o));box.append(b)});setText($("next"),index===questions.length-1?"See Results":"Next Question")}
+function renderOpts(){let q=questions[index];if(!q._shuffled)q._shuffled=shuffle([q[3],...q[4]]);let box=$("answers");box.innerHTML="";q._shuffled.forEach(o=>{let b=makeEl("button",o,"answer"+(q._ans===o?" sel":"")+(q._locked?(o===q[3]?" correct":(q._ans===o?" wrong":"")):""));if(q._locked)b.disabled=true;b.addEventListener("click",()=>choose(o));box.append(b)});setText($("next"),index===questions.length-1?"See Results":"Next Question")}
 function startTimer(){let dur=parseInt(S.settings.timer,10);if(isNaN(dur)||dur<0||dur>60)dur=20;let el=$("time");if(!dur){setText(el,"∞");return}let q=questions[index];if(q._locked||q._ans){setText(el,"—");return}let left=dur;setText(el,String(left));timer=setInterval(()=>{left--;setText(el,String(left));if(left<=0){clearInterval(timer);questions[index]._locked=true;renderQuestion();saveProgress()}},1000)}
-function choose(value){if(ansLock)return;ansLock=true;let q=questions[index];if(!q||q._locked){ansLock=false;return}clearInterval(timer);q._ans=value;beep(value===q[3]?800:300);renderQuestion();saveProgress();setTimeout(()=>ansLock=false,150)}function finish(){clearInterval(timer);let score=calcScore();let correct=questions.filter(q=>q._ans===q[3]).length;let total=questions.length;let acc=total?Math.round(correct/total*100):0;S.profile.games=Math.min(S.profile.games+1,100000);S.profile.correct+=correct;S.profile.total+=total;if(score>S.profile.best)S.profile.best=score;S.history.unshift({date:new Date().toLocaleDateString(),cat:sanitizeText(currentGame.cat),diff:sanitizeText(currentGame.diff),score,correct,total,acc});S.history=S.history.slice(0,10);let a=S.ach;let add=n=>{if(!a.includes(n))a.push(n)};if(S.profile.games>=1)add('First Game');if(S.profile.games>=5)add('5 Games');if(S.profile.correct>=100)add('100 Correct');if(correct===total&&total>0)add('Perfect Round');if(score>=500)add('Master 500+');if(currentGame.isDaily)add('Daily Player');S.saved=null;saveS();$("progress").style.width="100%";setText($("finalScore"),`${score} / ${total*10}`);setText($("resultMessage"),score===total*10?"Perfect round! Outstanding work.":score>=total*7?"Excellent effort. Keep pushing!":score>=total*4?"Good attempt. Every round is a chance to improve.":"Keep practising. You'll get stronger with every game.");setText($("resultDetail"),`You answered ${correct} out of ${total} questions correctly.`);setText($("resultAcc"),`Accuracy: ${acc}%`);let rev=$("reviewList");rev.innerHTML="";questions.forEach((q,i)=>{let d=makeEl("div",null,"review");let b=makeEl("b",`Q${i+1}: ${q[2]}`);let line=makeEl("span",`Your: ${q._ans||'No answer'} • Correct: ${q[3]}`);line.style.color=q._ans===q[3]?'#34d399':'#fb7185';let ex=makeEl("span",q[5]);ex.className="muted";ex.style.fontSize="13px";d.append(b,document.createElement("br"),line,document.createElement("br"),ex);rev.append(d)});show("result")}
-function renderHome(){setText($("welcomeLine"),`Welcome, ${S.profile.name} • Best: ${S.profile.best}`);setText($("stGames"),String(S.profile.games));setText($("stBest"),String(S.profile.best));setText($("stAcc"),(S.profile.total?Math.round(S.profile.correct/S.profile.total*100):0)+'%');$("nameInput").value=S.profile.name==='Player'?'':S.profile.name;$("timerSelect").value=String(S.settings.timer);$("soundSelect").value=S.settings.sound;let achs=['First Game','5 Games','100 Correct','Perfect Round','Master 500+','Daily Player'];let al=$("achList");al.innerHTML="";achs.forEach(a=>{let s=makeEl("span",(S.ach.includes(a)?'🏆 ':'🔒 ')+a,"badge"+(S.ach.includes(a)?'':' locked'));al.append(s)});let hl=$("historyList");hl.innerHTML="";if(!S.history.length){hl.append(makeEl("p","No games yet.","muted"))}else{S.history.forEach(h=>{let p=makeEl("p",`📅 ${h.date} — ${h.cat} (${h.diff}) — ${h.score} pts • ${h.correct}/${h.total} • ${h.acc}%`,"muted");p.style.fontSize="13px";hl.append(p)})}let lb=$("localBoard");lb.innerHTML="";if(!S.history.length){lb.append(makeEl("p","No scores yet.","muted"))}else{[...S.history].sort((x,y)=>y.score-x.score).slice(0,5).forEach((h,i)=>{let p=makeEl("p",`${i+1}. ${S.profile.name} — ${h.score} pts • ${h.cat}`,"muted");p.style.fontSize="13px";lb.append(p)})}let rb=$("resumeBtn");if(S.saved){rb.classList.remove("hidden");setText(rb,`↩ Resume: ${S.saved.cat} — Q${(S.saved.idx||0)+1} of ${S.saved.qs.length}`)}else rb.classList.add("hidden");setText($("tgStatus"),(window.Telegram&&window.Telegram.WebApp)?"Telegram: Mini App detected ✅":"Telegram: Not detected — running as normal web app.")}
+function choose(value){if(ansLock)return;ansLock=true;let q=questions[index];if(!q||q._locked){ansLock=false;return}clearInterval(timer);q._ans=value;beep(value===q[3]?800:300);renderQuestion();saveProgress();setTimeout(()=>ansLock=false,150)}
+function finish(){clearInterval(timer);let score=calcScore();let correct=questions.filter(q=>q._ans===q[3]).length;let total=questions.length;let acc=total?Math.round(correct/total*100):0;S.profile.games=Math.min(S.profile.games+1,100000);S.profile.correct+=correct;S.profile.total+=total;if(score>S.profile.best)S.profile.best=score;S.history.unshift({date:new Date().toLocaleDateString(),cat:sanitizeText(currentGame.cat),diff:sanitizeText(currentGame.diff),score,correct,total,acc});S.history=S.history.slice(0,10);let a=S.ach;let add=n=>{if(!a.includes(n))a.push(n)};if(S.profile.games>=1)add('First Game');if(S.profile.games>=5)add('5 Games');if(S.profile.correct>=100)add('100 Correct');if(correct===total&&total>0)add('Perfect Round');if(score>=500)add('Master 500+');if(currentGame.isDaily)add('Daily Player');S.saved=null;saveS();$("progress").style.width="100%";setText($("finalScore"),`${score} / ${total*10}`);setText($("resultMessage"),score===total*10?"Perfect round! Outstanding work.":score>=total*7?"Excellent effort. Keep pushing!":score>=total*4?"Good attempt. Every round is a chance to improve.":"Keep practising. You'll get stronger with every game.");setText($("resultDetail"),`You answered ${correct} out of ${total} questions correctly.`);setText($("resultAcc"),`Accuracy: ${acc}%`);let rev=$("reviewList");rev.innerHTML="";questions.forEach((q,i)=>{let d=makeEl("div",null,"review");let b=makeEl("b",`Q${i+1}: ${q[2]}`);let line=makeEl("span",`Your: ${q._ans||'No answer'} • Correct: ${q[3]}`);line.style.color=q._ans===q[3]?'#34d399':'#fb7185';let ex=makeEl("span",q[5]);ex.className="muted";ex.style.fontSize="13px";d.append(b,document.createElement("br"),line,document.createElement("br"),ex);rev.append(d)});showScreen("result")}
+function renderHome(){
+let acc=S.profile.total?Math.round(S.profile.correct/S.profile.total*100):0;
+setText($("welcomeLine"),`Welcome, ${S.profile.name} • Best: ${S.profile.best}`);
+setText($("avatarLetter"),(S.profile.name||"P").charAt(0).toUpperCase());
+setText($("stGamesHome"),String(S.profile.games));setText($("stBestHome"),String(S.profile.best));setText($("stAccHome"),acc+'%');
+setText($("stGames"),String(S.profile.games));setText($("stBest"),String(S.profile.best));setText($("stAcc"),acc+'%');
+$("nameInput").value=S.profile.name==='Player'?'':S.profile.name;$("timerSelect").value=String(S.settings.timer);$("soundSelect").value=S.settings.sound;
+let achs=['First Game','5 Games','100 Correct','Perfect Round','Master 500+','Daily Player'];let al=$("achList");al.innerHTML="";achs.forEach(a=>{let s=makeEl("span",(S.ach.includes(a)?'🏆 ':'🔒 ')+a,"badge"+(S.ach.includes(a)?'':' locked'));al.append(s)});
+let hl=$("historyList");hl.innerHTML="";if(!S.history.length){hl.append(makeEl("p","No games yet.","muted"))}else{S.history.forEach(h=>{let p=makeEl("p",`📅 ${h.date} — ${h.cat} (${h.diff}) — ${h.score} pts • ${h.correct}/${h.total} • ${h.acc}%`,"muted");p.style.fontSize="13px";hl.append(p)})}
+let lb=$("localBoard");lb.innerHTML="";if(!S.history.length){lb.append(makeEl("p","No scores yet.","muted"))}else{[...S.history].sort((x,y)=>y.score-x.score).slice(0,5).forEach((h,i)=>{let p=makeEl("p",`${i+1}. ${S.profile.name} — ${h.score} pts • ${h.cat}`,"muted");p.style.fontSize="13px";lb.append(p)})}
+let rb=$("resumeBtn");if(S.saved){rb.classList.remove("hidden");setText(rb,`↩ Resume: ${S.saved.cat} — Q${(S.saved.idx||0)+1} of ${S.saved.qs.length}`)}else rb.classList.add("hidden");
+setText($("tgStatus"),(window.Telegram&&window.Telegram.WebApp)?"Telegram: Mini App detected ✅":"Telegram: Not detected — running as normal web app.");
+}
+document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>showScreen(b.dataset.nav)));
+$("homePlayBtn").addEventListener("click",()=>showScreen("play"));
+$("homeDailyBtn").addEventListener("click",()=>startGame(true));
+$("homeMathsBtn").addEventListener("click",()=>startGame(false,"Beginner","Mathematics"));
+$("boardMathsBtn").addEventListener("click",()=>startGame(false,"Advanced","Mathematics"));
 $("start").addEventListener("click",()=>startGame(false));$("dailyBtn").addEventListener("click",()=>startGame(true));$("difficulty").addEventListener("change",renderCategories);
 $("next").addEventListener("click",()=>{if(index<questions.length-1){index++;renderQuestion();saveProgress()}else finish()});
 $("backBtn").addEventListener("click",()=>{if(index>0){index--;renderQuestion();saveProgress()}});
-$("quitBtn").addEventListener("click",()=>{if(confirm("Quit this round? Your progress will be saved so you can Resume.")){saveProgress();show("setup")}});
-$("homeBtn").addEventListener("click",()=>{if(confirm("Go Home? Progress will be saved for Resume.")){saveProgress();show("setup")}});
-$("again").addEventListener("click",()=>{let g=currentGame;if(!g)return;questions=getQs(g.isDaily?null:g.cat,g.diff,g.isDaily);index=0;currentGame=g;show("game");renderQuestion()});
-$("changeCat").addEventListener("click",()=>show("setup"));$("home2").addEventListener("click",()=>show("setup"));
-$("resumeBtn").addEventListener("click",()=>{if(!S.saved||!isValidSaved(S.saved))return;currentGame={cat:S.saved.cat,diff:S.saved.diff,isDaily:S.saved.isDaily};questions=S.saved.qs;index=S.saved.idx||0;show("game");renderQuestion()});
+$("quitBtn").addEventListener("click",()=>{if(confirm("Quit this round? Your progress will be saved so you can Resume.")){saveProgress();showScreen("home")}});
+$("homeBtn").addEventListener("click",()=>{if(confirm("Go Home? Progress will be saved for Resume.")){saveProgress();showScreen("home")}});
+$("again").addEventListener("click",()=>{let g=currentGame;if(!g)return;questions=getQs(g.isDaily?null:g.cat,g.diff,g.isDaily);index=0;currentGame=g;showScreen("game");renderQuestion()});
+$("changeCat").addEventListener("click",()=>showScreen("play"));$("home2").addEventListener("click",()=>showScreen("home"));
+$("resumeBtn").addEventListener("click",()=>{if(!S.saved||!isValidSaved(S.saved))return;currentGame={cat:S.saved.cat,diff:S.saved.diff,isDaily:S.saved.isDaily};questions=S.saved.qs;index=S.saved.idx||0;showScreen("game");renderQuestion()});
 $("saveName").addEventListener("click",()=>{let v=sanitizeName($("nameInput").value);S.profile.name=v;saveS();renderHome();alert("Name saved: "+v)});
 $("saveSettings").addEventListener("click",()=>{let t=parseInt($("timerSelect").value,10);S.settings.timer=[10,20,30,60,0].includes(t)?t:20;S.settings.sound=$("soundSelect").value==="off"?"off":"on";saveS();alert("Settings saved")});
 $("clearData").addEventListener("click",()=>{if(confirm("Clear all saved data? This cannot be undone.")){try{localStorage.removeItem('qpt_v2')}catch(e){}location.reload()}});
