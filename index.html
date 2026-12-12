@@ -352,6 +352,24 @@ function startQuiz(selectedLevel){
     alert("Complete the previous level first.");
     return;
   }
+
+  level = selectedLevel;
+  quizQuestions = shuffle(questions[level]);
+
+  if (quizQuestions.length < LEVELS[level]) {
+    alert("The question bank is incomplete.");
+    return;
+  }
+
+  quizQuestions = quizQuestions.slice(0, LEVELS[level]);
+  current = 0;
+  answers = {};
+  score = 0;
+
+  showScreen("quiz");
+  displayQuestion();
+}
+
 function displayQuestion(){
   const q = quizQuestions[current];
 
