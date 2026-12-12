@@ -59,7 +59,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <select id="difficulty"><option value="Beginner">Beginner — 10 questions</option><option value="Intermediate">Intermediate — 20 questions</option><option value="Advanced">Advanced — 40 questions</option></select>
 <button id="start" class="primary">Start Playing</button><button id="dailyBtn" class="secondary" style="border-color:var(--gold);color:var(--gold)">⭐ Daily Challenge</button></div>
 <div class="card"><h2>How it works</h2><p class="muted" style="font-size:13px;line-height:1.6">• 10 points per correct answer<br>• 20 seconds per question (change in Profile → Settings)<br>• You can go Back and change an answer before time ends<br>• Quit saves your round for Resume</p></div>
-</section><section id="screen-game" class="screen">
+</section>
+
+<section id="screen-game" class="screen">
 <div class="card"><div style="display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px"><span id="categoryLabel">Category</span><span id="counter">Question 1 / 10</span></div>
 <div class="track"><div id="progress" class="bar"></div></div>
 <div class="timerrow"><span class="pill" id="levelLabel">BEGINNER</span><span class="pill" id="scoreLabel">Score: 0</span><span class="timer">⏱ <span id="time">20</span>s</span></div>
@@ -222,7 +224,7 @@ M("Advanced","Solve: x² − 5x + 6 = 0.","x = 2 or 3",["x = 1 or 6","x = -2 or 
 M("Advanced","What is log₁₀ 1000?","3",["2","10","100"],"10³ = 1000.");
 M("Advanced","What is log₂ 32?","5",["4","6","8"],"2⁵ = 32.");
 M("Advanced","What is 2⁻²?","1/4",["-4","4","2"],"2⁻² = 1/4.");
-M("Advanced","Simplify: (x³)².","x⁶",["x⁵","x⁹","x¹"],["(x³)² = x⁶."]);
+M("Advanced","Simplify: (x³)².","x⁶",["x⁵","x⁹","x¹"],"(x³)² = x⁶.");
 M("Advanced","What is the 10th term of 2, 5, 8, 11, ...?","29",["26","30","32"],"nth term 3n − 1, so 3×10 − 1.");
 M("Advanced","What is the sum of the first 10 terms of 1 + 2 + 3 + ... + 10?","55",["45","50","60"],"Sum = 10 × 11 ÷ 2 = 55.");
 M("Advanced","What is the distance between (0,0) and (3,4)?","5",["6","7","25"],"Distance = √(3² + 4²) = 5.");
@@ -241,7 +243,7 @@ M("Advanced","What is 0.2 × 0.3?","0.06",["0.6","0.05","0.5"],"2 × 3 = 6, two 
 M("Advanced","What is 5! (5 factorial)?","120",["25","60","100"],"5 × 4 × 3 × 2 × 1 = 120.");
 M("Advanced","How many ways can 3 books be arranged?","6",["3","9","12"],"3! = 6.");
 M("Advanced","What is the compound interest factor for 10% for 2 years?","1.21",["1.10","1.20","1.30"],"1.1 × 1.1 = 1.21.");
-M("Advanced","If a:b = 2:3 and b:c = 3:4, what is a:c?","2:4",["1:2","2:3","3:4"],"a:c = 2:4 = 1:2, simplified as 2:4 before reducing in this form."];
+M("Advanced","If a:b = 2:3 and b:c = 3:4, what is a:c?","2:4",["1:2","2:3","3:4"],"a:c = 2:4.");
 M("Advanced","What is the value of π to 2 decimal places?","3.14",["3.16","3.12","3.18"],"π ≈ 3.14.");
 const CAPS=[["Japan","Tokyo"],["Brazil","Brasília"],["Canada","Ottawa"],["Australia","Canberra"],["Egypt","Cairo"],["India","New Delhi"],["Germany","Berlin"],["Italy","Rome"],["Spain","Madrid"],["Kenya","Nairobi"],["Nigeria","Abuja"],["Mexico","Mexico City"],["Argentina","Buenos Aires"],["China","Beijing"],["Russia","Moscow"],["United Kingdom","London"],["USA","Washington, D.C."],["Turkey","Ankara"],["France","Paris"],["Ghana","Accra"],["Ethiopia","Addis Ababa"],["Morocco","Rabat"],["Poland","Warsaw"],["Netherlands","Amsterdam"],["Sweden","Stockholm"],["Norway","Oslo"],["Denmark","Copenhagen"],["Finland","Helsinki"],["Portugal","Lisbon"],["Greece","Athens"]];
 CAPS.forEach(([c,cap])=>{let o=CAPS.filter(x=>x[1]!==cap).map(x=>x[1]);let cc=CAPS.filter(x=>x[0]!==c).map(x=>x[0]);add("General Knowledge","Beginner",`What is the capital of ${c}?`,cap,[o[0],o[1],o[2]],`The capital of ${c} is ${cap}.`);add("General Knowledge","Intermediate",`${cap} is the capital of which country?`,c,[cc[0],cc[1],cc[2]],`${cap} is the capital of ${c}.`);});
@@ -257,7 +259,7 @@ function mathGen(){
 let out=[];
 for(let i=0;i<40;i++){let a=2+(i%18),b=3+(i%15);out.push(["Mathematics","Beginner",`What is ${a} × ${b}?`,String(a*b),[String(a*b+a),String(a*b-a),String(a*b+10)],`${a} × ${b} = ${a*b}.`]);}
 for(let i=0;i<30;i++){let a=20+(i*3),b=5+(i%12);out.push(["Mathematics","Beginner",`What is ${a} − ${b}?`,String(a-b),[String(a-b+1),String(a-b-1),String(a-b+5)],`${a} − ${b} = ${a-b}.`]);}
-for(let i=0;i<30;i++){let p=10+(i%40),q=2+(i%9);let ans=Math.round(p*q/100);out.push(["Mathematics","Intermediate",`What is ${q}% of ${p*10}?`,String(ans*10),[String(ans*10+10),String(ans*10-10),String(ans*10+20)],`${q}% of ${p*10} = ${ans*10}.`]);}
+for(let i=0;i<30;i++){let total=100*(1+(i%5));let pct=10+(i%5)*5;let ans=total*pct/100;out.push(["Mathematics","Intermediate",`What is ${pct}% of ${total}?`,String(ans),[String(ans+10),String(ans-10),String(ans+20)],`${pct}% of ${total} = ${ans}.`]);}
 for(let i=0;i<30;i++){let a=2+(i%12),b=5+(i%20);out.push(["Mathematics","Intermediate",`Solve: ${a}x = ${a*b}.`,String(b),[String(b+1),String(b-1),String(b+2)],`x = ${a*b} ÷ ${a} = ${b}.`]);}
 for(let i=0;i<30;i++){let a=3+(i%10),d=2+(i%6);let n=5;let ans=a+d*(n-1);out.push(["Mathematics","Intermediate",`What is the 5th term of ${a}, ${a+d}, ${a+2*d}, ...?`,String(ans),[String(ans+d),String(ans-d),String(ans+1)],`Add ${d} each time.`]);}
 for(let i=0;i<30;i++){let s=2+(i%9);out.push(["Mathematics","Intermediate",`What is the area of a square with side ${s} cm?`,String(s*s)+" cm²",[String(s*s+s)+" cm²",String(s*4)+" cm²",String(s*s+5)+" cm²"],`Area = ${s} × ${s} = ${s*s}.`]);}
