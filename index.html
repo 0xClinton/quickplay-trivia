@@ -5,555 +5,99 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101827">
 <title>QuickPlay Trivia</title>
-
 <style>
-:root {
-  --bg:#101827;
-  --panel:#1c293b;
-  --primary:#6c63ff;
-  --green:#20c997;
-  --text:#f5f7ff;
-  --muted:#aab5c5;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  min-height:100vh;
-  padding:16px;
-}
-.container{max-width:650px;margin:auto}
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:24px;
-}
-.logo{font-size:23px;font-weight:bold;color:var(--green)}
-.panel{
-  background:var(--panel);
-  padding:22px;
-  border-radius:16px;
-  margin-bottom:16px;
-}
-h1,h2,h3{margin-bottom:14px}
-p{color:var(--muted);line-height:1.6;margin-bottom:14px}
-button{
-  border:0;
-  border-radius:10px;
-  padding:14px;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
-  width:100%;
-  margin-top:10px;
-}
-.primary{background:var(--primary);color:white}
-.secondary{background:#34445b;color:white}
-.green{background:#176b50;color:white}
-button:disabled{opacity:.4;cursor:not-allowed}
-.hidden{display:none!important}
-.grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-.level-card{
-  background:#29394f;
-  border:1px solid #43536b;
-  color:white;
-  text-align:left;
-}
-.level-card small{display:block;color:#c4ccda;margin-top:6px}
-.top-info{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  color:var(--muted);
-  font-size:14px;
-}
-.progress-track{
-  height:9px;
-  background:#34445b;
-  border-radius:20px;
-  overflow:hidden;
-  margin:15px 0;
-}
-.progress-fill{
-  height:100%;
-  width:0;
-  background:var(--green);
-  transition:width .3s;
-}
-.answer{
-  background:#29394f;
-  color:white;
-  text-align:left;
-  border:2px solid transparent;
-}
-.answer.selected{border-color:var(--primary)}
-.answer.correct{background:#176b50;border-color:var(--green)}
-.answer.wrong{background:#713747;border-color:#ff647c}
-.feedback{
-  background:#29394f;
-  border-radius:10px;
-  padding:14px;
-  margin-top:15px;
-  line-height:1.5;
-}
-.muted{color:var(--muted)}
-.small{font-size:13px}
-@media(max-width:420px){
-  body{padding:10px}
-  .panel{padding:17px}
-}
+:root{--bg:#101827;--panel:#1b2940;--panel2:#243550;--ink:#f5f7fb;--muted:#b8c4d6;--accent:#63d6b0;--accent2:#8cb7ff;--danger:#ff8e8e;--line:#354762}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#101827,#17263b);color:var(--ink);font-family:Arial,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:12px 15px;font-weight:700;background:var(--accent);color:#102236}button:disabled{opacity:.4;cursor:not-allowed}.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}.quiet{background:transparent;color:var(--muted);border:1px solid var(--line)}.wrap{max-width:900px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}.brand{font-size:24px;font-weight:900;letter-spacing:.3px}.brand span{color:var(--accent)}.pill{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:7px 10px;border-radius:30px}.panel{background:rgba(27,41,64,.96);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 12px 32px #0002}.hero{padding:28px}.hero h1{font-size:clamp(27px,6vw,42px);margin:0 0 10px}.muted{color:var(--muted);line-height:1.5}.eyebrow{color:var(--accent);font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.tile{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:17px;text-align:left;color:var(--ink);min-height:104px}.tile strong{display:block;font-size:17px;margin-bottom:7px}.tile small{color:var(--muted);line-height:1.4}.tile:focus,.tile:hover{outline:2px solid var(--accent)}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 14px}.section-title h2{margin:0;font-size:22px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.hidden{display:none!
+important}.field{display:block;width:100%;background:#111d2d;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:13px;margin:8px 0 14px}.subject-group{margin:18px 0}.subject-group h3{color:var(--accent2);font-size:15px;margin:0 0 10px}.subject-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.subject-btn{padding:13px;background:#243550;color:var(--ink);border:1px solid var(--line);border-radius:11px;text-align:left}.subject-btn small{display:block;color:var(--muted);margin-top:5px}.level-card{background:var(--panel2);border:1px solid var(--line);padding:15px;border-radius:13px}.level-card h3{margin:0 0 6px}.progress{height:9px;background:#0d1725;border-radius:20px;overflow:hidden;margin:12px 0}.progress>div{height:100%;background:var(--accent);width:0}.question{font-size:21px;line-height:1.4;margin:18px 0}.option{display:block;width:100%;text-align:left;margin:9px 0;background:#243550;color:var(--ink);border:1px solid var(--line);padding:14px;border-radius:11px}.option.selected{border:2px solid var(--accent);background:#21443f}.option.correct{border:2px solid var(--accent);background:#1c4a40}.option.wrong{border:2px solid var(--danger);background:#4b2934}.stat{background:#111d2d;padding:13px;border-radius:12px;flex:1;min-width:100px}.stat strong{font-size:22px;display:block}.notice{padding:12px;border-radius:10px;background:#263c53;color:var(--muted);line-height:1.5}.good{color:var(--accent)}.bad{color:var(--danger)}.footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
 </style>
 </head>
 <body>
-<div class="container">
-
-<header>
-  <div class="logo">⚡ QUICKPLAY</div>
-  <div class="small muted">TRIVIA</div>
-</header>
-
-<section id="home" class="panel">
-  <h1>Welcome to QuickPlay!</h1>
-  <p>Challenge your knowledge, improve your skills and unlock new levels as you progress.</p>
-  <div class="feedback">
-    <strong>Your progress</strong>
-    <p id="homeProgress">Beginner unlocked</p>
-  </div>
-  <button class="primary" onclick="showLevels()">PLAY NOW</button>
-  <button class="secondary" onclick="resetProgress()">Reset Progress</button>
+<div class="wrap">
+<header class="top"><div class="brand">QUICKPLAY <span>TRIVIA</span></div><div class="row" style="flex:0 1 auto"><span class="pill" id="playerPill">Guest player</span><button class="secondary" onclick="showProfile()">Profile</button></div></header>
+<main>
+<section id="homeScreen">
+<div class="panel hero"><div class="eyebrow">Learn • Practise • Progress</div><h1>Your next level starts with one question.</h1><p class="muted">Choose an examination, open a subject, and build your skill. Every subject has its own progress record.</p><div class="row"><button onclick="showExams()">Choose examination</button><button class="secondary" onclick="showDashboard()">My performance</button></div></div>
+<div class="panel"><div class="section-title"><h2>What would you like to practise?</h2></div><div class="grid" id="homeCategories"></div></div>
+<div class="panel"><div class="section-title"><h2>How progression works</h2></div><div class="grid"><div class="level-card"><h3>Beginner</h3><p class="muted">10 questions</p></div><div class="level-card"><h3>Intermediate</h3><p class="muted">20 questions</p></div><div class="level-card"><h3>Advanced</h3><p class="muted">40 questions</p></div></div><p class="muted">Score at least 70% to unlock the next level in that subject.</p></div>
 </section>
-
-<section id="levels" class="panel hidden">
-  <h2>Choose your difficulty</h2>
-  <p>Complete each level before the next one unlocks.</p>
-  <div class="grid">
-    <button id="beginnerBtn" class="level-card" onclick="startQuiz('beginner')">
-      Beginner<small>10 Questions</small>
-    </button>
-    <button id="intermediateBtn" class="level-card" onclick="startQuiz('intermediate')">
-      Intermediate<small>20 Questions 🔒</small>
-    </button>
-    <button id="advancedBtn" class="level-card" onclick="startQuiz('advanced')">
-      Advanced<small>40 Questions 🔒</small>
-    </button>
-  </div>
-  <button class="secondary" onclick="showScreen('home')">Back</button>
-</section>
-
-<section id="quiz" class="panel hidden">
-  <div class="top-info">
-    <span id="levelName">Beginner</span>
-    <span id="questionCount">Question 1 of 10</span>
-  </div>
-  <div class="progress-track">
-    <div id="progressFill" class="progress-fill"></div>
-  </div>
-  <p id="categoryName" class="small">General Knowledge</p>
-  <h2 id="questionText">Question appears here</h2>
-  <div id="answers"></div>
-  <div id="explanation" class="feedback hidden"></div>
-  <div class="grid">
-    <button class="secondary" id="previousBtn" onclick="previousQuestion()">Previous</button>
-    <button class="primary" id="nextBtn" onclick="nextQuestion()">Next</button>
-  </div>
-  <button class="secondary" onclick="quitQuiz()">Exit Quiz</button>
-</section>
-
-<section id="results" class="panel hidden">
-  <h1>Quiz Completed!</h1>
-  <p id="resultMessage">Well done!</p>
-  <div class="feedback">
-    <h2 id="finalScore">0 / 10</h2>
-    <p id="percentage">0%</p>
-    <p id="resultLevel">Beginner</p>
-  </div>
-  <button id="continueBtn" class="primary" onclick="continueAfterResult()">Continue</button>
-  <button class="secondary" onclick="showLevels()">Choose Level</button>
-  <button class="secondary" onclick="showScreen('home')">Home</button>
-</section>
-
+<section id="examScreen" class="hidden"><div class="section-title"><h2>Choose examination</h2><button class="quiet" onclick="goHome()">Home</button></div><div id="examList" class="grid"></div></section>
+<section id="subjectScreen" class="hidden"><div class="section-title"><div><div class="eyebrow" id="examEyebrow"></div><h2 id="subjectHeading">Choose a subject</h2></div><button class="quiet" onclick="showExams()">Back</button></div><p class="muted">Subjects are grouped by learning area. Choose one subject to see its own levels and question bank.</p><div id="subjectGroups"></div></section>
+<section id="levelScreen" class="hidden"><div class="section-title"><div><div class="eyebrow" id="levelEyebrow"></div><h2 id="levelHeading">Subject levels</h2></div><button class="quiet" onclick="showSubjects(selectedExam)">Subjects</button></div><div id="levelList" class="grid"></div></section>
+<section id="quizScreen" class="hidden"><div class="section-title"><div><div class="eyebrow" id="quizEyebrow"></div><h2 id="quizLevelTitle">Practice</h2></div><button class="quiet" onclick="quitQuiz()">Exit</button></div><div class="row"><div class="stat"><strong id="questionCount">1/10</strong><span class="muted">Question</span></div><div class="stat"><strong id="timerText">—</strong><span class="muted">Time left</span></div><div class="stat"><strong id="liveScore">0</strong><span class="muted">Answered</span></div></div><div class="progress"><div id="quizProgress"></div></div><div class="panel"><div class="eyebrow"
+id="questionCategory"></div><div class="question" id="questionText"></div><div id="optionsList"></div><div id="explanation" class="notice hidden"></div><div class="row" style="margin-top:16px"><button class="secondary" id="previousBtn" onclick="moveQuestion(-1)">Previous</button><button id="nextBtn" onclick="moveQuestion(1)">Next</button></div></div></section>
+<section id="resultScreen" class="hidden"><div class="panel hero"><div class="eyebrow">Practice complete</div><h1 id="resultTitle">Your result</h1><p class="muted" id="resultMessage"></p><div class="grid"><div class="stat"><strong id="resultScore">0%</strong><span class="muted">Score</span></div><div class="stat"><strong id="resultCorrect">0/10</strong><span class="muted">Correct</span></div><div class="stat"><strong id="resultTime">—</strong><span class="muted">Time used</span></div></div><p id="unlockMessage" class="notice"></p><div class="row" style="margin-top:16px"><button onclick="showLevels()">Back to levels</button><button class="secondary" onclick="goHome()">Home</button></div></div></section>
+<section id="profileScreen" class="hidden"><div class="section-title"><h2>Player profile</h2><button class="quiet" onclick="goHome()">Home</button></div><div class="panel"><label for="playerName">Display name</label><input class="field" id="playerName" maxlength="24" placeholder="Enter your display name"><button onclick="saveProfile()">Save profile</button><p class="muted">Your progress is saved on this device. Online accounts and cross-device syncing can be added with a secure database later.</p></div><div class="panel"><h3>Achievements</h3><div id="achievementList" class="muted">Complete practice levels to earn achievements.</div></div></section>
+<section id="dashboardScreen" class="hidden"><div class="section-title"><h2>My performance</h2><button class="quiet" onclick="goHome()">Home</button></div><div class="panel"><div id="dashboardContent" class="muted">No practice completed yet.</div></div><div class="panel"><h3>Device leaderboard</h3><p class="muted">This is a local leaderboard for results saved on this device, not a global online ranking.</p><div id="leaderboardContent"></div></div></section>
+</main><div class="footer">QuickPlay Trivia • Independent subject progress • Keep learning</div>
 </div>
-
 <script>
-const questions = {
-beginner: [
-["General Knowledge","What is the capital of Nigeria?",["Lagos","Abuja","Kano","Ibadan"],1,"Abuja is the capital city of Nigeria."],
-["Mathematics","What is 8 + 7?",["13","14","15","16"],2,"8 plus 7 equals 15."],
-["Science","Which planet is known as the Red Planet?",["Venus","Mars","Jupiter","Saturn"],1,"Mars appears reddish because of iron oxide on its surface."],
-["English","Which word is a noun?",["Quickly","Beautiful","Teacher","Run"],2,"Teacher is a noun because it names a person."],
-["Technology","What does CPU stand for?",["Central Processing Unit","Computer Personal Utility","Central Power Unit","Control Program Unit"],0,"CPU means Central Processing Unit."],
-["Sports","How many players does a football team have on the field?",["9","10","11","12"],2,"A standard football team has eleven players on the field."],
-["Mathematics","What is 5 multiplied by 6?",["25","30","35","40"],1,"5 multiplied by 6 equals 30."],
-["Science","Which gas do humans need to breathe?",["Carbon dioxide","Oxygen","Nitrogen","Hydrogen"],1,"Humans need oxygen for normal cellular respiration."],
-["General Knowledge","How many days are in a normal year?",["360","364","365","366"],2,"A normal year has 365 days."],
-["English","What is the opposite of ancient?",["Old","Modern","Historic","Traditional"],1,"Modern is the opposite of ancient."]
-],
-intermediate: [
-["Mathematics","What is 15% of 200?",["20","25","30","35"],2,"15% of 200 is 30."],
-["Science","What is the chemical symbol for sodium?",["So","S","Na","Sd"],2,"The chemical symbol for sodium is Na."],
-["English","Which sentence is grammatically correct?",["She go to school.","She goes to school.","She going school.","She gone school."],1,"She goes to school is correct."],
-["Technology","Which of these is an operating system?",["Microsoft Word","Windows","Google Chrome","Photoshop"],1,"Windows is an operating system."],
-["General Knowledge","Which continent is the largest by land area?",["Africa","Europe","Asia","South America"],2,"Asia is the largest continent."],
-["Mathematics","What is the square root of 144?",["10","11","12","14"],2,"12 multiplied by 12 equals 144."],
-["Science","What is the main gas in Earth's atmosphere?",["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],1,"Nitrogen makes up about 78% of Earth's atmosphere."],
-["Sports","In tennis, what is a score of zero called?",["Nil","Love","Blank","Duck"],1,"In tennis, zero is called love."],
-["Technology","What does URL stand for?",["Uniform Resource Locator","Universal Reading Link","United Resource Line","User Reference Location"],0,"URL means Uniform Resource Locator."],
-["General Knowledge","Which ocean is the largest?",["Atlantic","Indian","Arctic","Pacific"],3,"The Pacific Ocean is the largest."],
-["Mathematics","Solve: 3x = 27. What is x?",["6","7","8","9"],3,"Divide both sides by 3. x equals 9."],
-["Science","Which organ pumps blood around the body?",["Lungs","Kidney","Heart","Liver"],2,"The heart pumps blood through the circulatory system."],
-["English","What is the plural of analysis?",["Analysises","Analyses","Analysis","Analysi"],1,"The correct plural form is analyses."],
-["Sports","How many rings are on the Olympic symbol?",["Four","Five","Six","Seven"],1,"The Olympic symbol contains five interlocking rings."],
-["Technology","Which language is commonly used to structure web pages?",["HTML","Python","C++","SQL"],0,"HTML is the standard markup language for web page structure."],
-["General Knowledge","Which country is famous for the Great Wall?",["India","Japan","China","Thailand"],2,"The Great Wall is in China."],
-["Mathematics","What is 2 to the power of 5?",["16","24","32","64"],2,"Two to the power of five equals 32."],
-["Science","What is the basic unit of life?",["Atom","Cell","Tissue","Organ"],1,"The cell is the basic structural and functional unit of life."],
-["English","Which is a synonym for rapid?",["Slow","Fast","Weak","Quiet"],1,"Rapid means fast or quick."],
-["Sports","Which sport uses a shuttlecock?",["Tennis","Badminton","Hockey","Squash"],1,"Badminton is played using a shuttlecock."]
-],
-advanced: [
-["Mathematics","What is the derivative of x²?",["x","2x","2","x³"],1,"Using the power rule, the derivative is 2x."],
-["Science","What is Avogadro's constant approximately?",["6.022 × 10²³","3.14 × 10²","9.81","1.602 × 10⁻¹⁹"],0,"Avogadro's constant is approximately 6.022 × 10²³ per mole."],
-["Technology","What does SQL primarily manage?",["Computer graphics","Relational databases","Audio files","Operating systems"],1,"SQL is used to work with relational databases."],
-["Mathematics","What is the sum of the interior angles of a hexagon?",["540°","600°","720°","900°"],2,"The sum is (6 − 2) × 180°, which equals 720°."],
-["Science","Which particle has a negative electric charge?",["Proton","Neutron","Electron","Photon"],2,"Electrons carry a negative electric charge."],
-["General Knowledge","Which treaty formally established the European Union?",["Treaty of Rome","Maastricht Treaty","Treaty of Paris","Lisbon Treaty"],1,"The Maastricht Treaty established the European Union."],
-["English","What is the literary term for a contradiction in terms?",["Metaphor","Oxymoron","Alliteration","Hyperbole"],1,"An oxymoron combines contradictory terms."],
-["Mathematics","What is the integral of 2x?",["x² + C","2x² + C","x + C","2 + C"],0,"The integral of 2x is x² + C."],
-["Technology","What does HTTP stand for?",["HyperText Transfer Protocol","High Transfer Text Program","Hyperlink Technical Transfer Process","Host Transfer Technology Protocol"],0,"HTTP means HyperText Transfer Protocol."],
-["Science","Which organelle is responsible for most cellular energy production?",["Ribosome","Mitochondrion","Nucleus","Golgi apparatus"],1,"Mitochondria produce most of the cell's ATP."],
-["Mathematics","What is the determinant of [[2,1],[3,4]]?",["5","6","8","11"],0,"The determinant is (2 × 4) − (1 × 3) = 5."],
-["General Knowledge","Who wrote Things Fall Apart?",["Wole Soyinka","Chinua Achebe","Chimamanda Ngozi Adichie","Buchi Emecheta"],1,"Chinua Achebe wrote Things Fall Apart."],
-["Science","What is the SI unit of electrical resistance?",["Volt","Ampere","Ohm","Watt"],2,"Electrical resistance is measured in ohms."],
-["Sports","In which country did the ancient Olympic Games originate?",["Italy","Greece","Egypt","Turkey"],1,"The ancient Olympic Games originated in Greece."],
-["Technology","Which data structure follows FIFO?",["Stack","Queue","Tree","Graph"],1,"A queue follows First In, First Out."],
-["Mathematics","What is the probability of getting a head when a fair coin is tossed?",["1/4","1/3","1/2","1"],2,"There are two equally likely outcomes, so the probability is 1/2."],
-["Science","Which law states that pressure and volume are inversely proportional at constant temperature?",["Charles's law","Boyle's law","Newton's law","Ohm's law"],1,"Boyle's law describes the inverse pressure-volume relationship."],
-["English","Which figure of speech gives human qualities to non-human things?",["Personification","Irony","Simile","Pun"],0,"Personification gives human characteristics to non-human things."],
-["General Knowledge","What is the headquarters of the African Union?",["Lagos","Nairobi","Addis Ababa","Accra"],2,"The African Union headquarters is in Addis Ababa, Ethiopia."],
-["Technology","What is the binary representation of decimal 10?",["1001","1010","1100","1110"],1,"Decimal 10 is binary 1010."],
-["Mathematics","What is the value of pi to two decimal places?",["3.12","3.14","3.16","3.18"],1,"Pi rounded to two decimal places is 3.14."],
-["Science","Which blood cells are mainly responsible for fighting infection?",["Red blood cells","White blood cells","Platelets","Plasma"],1,"White blood cells help defend the body against infection."],
-["Sports","How many points is a free throw worth in basketball?",["1","2","3","4"],0,"A successful free throw is worth one point."],
-["Technology","Which protocol is commonly used to securely browse websites?",["HTTP","HTTPS","FTP","SMTP"],1,"HTTPS encrypts communication between a browser and a website."],
-["Mathematics","If a circle has radius 7, what is its area in terms of pi?",["7π","14π","49π","98π"],2,"Area equals πr², which is 49π."],
-["Science","What is the pH of a neutral solution at 25°C?",["0","5","7","14"],2,"A neutral solution has a pH of 7 at 25°C."],
-["English","What is the past participle of write?",["Writed","Wrote","Written","Writing"],2,"The past participle of write is written."],
-["General Knowledge","Which planet has the most prominent ring system?",["Mars","Saturn","Mercury","Earth"],1,"Saturn is especially known for its extensive ring system."],
-["Technology","What does RAM stand for?",["Random Access Memory","Read All Memory","Rapid Application Module","Remote Access Machine"],0,"RAM means Random Access Memory."],
-["Mathematics","What is the next prime number after 7?",["9","10","11","13"],2,"11 is the next prime number after 7."],
-["Science","Which type of bond involves sharing electron pairs?",["Ionic","Covalent","Metallic","Hydrogen"],1,"Covalent bonds involve shared electron pairs."],
-["Sports","What is the official distance of a marathon?",["40 km","41 km","42.195 km","45 km"],2,"A marathon is 42.195 kilometres."],
-["General Knowledge","Which Nigerian river is the longest?",["Benue","Niger","Osun","Cross River"],1,"The Niger is the longest river flowing through Nigeria."],
-["Technology","Which of these is an open-source programming language?",["Python","Microsoft Excel","Adobe Photoshop","Windows"],0,"Python is an open-source programming language."],
-["Mathematics","What is the mean of 4, 6, 8 and 10?",["6","7","8","9"],1,"The total is 28. Dividing by 4 gives 7."],
-["Science","Which layer of the atmosphere contains most weather events?",["Stratosphere","Mesosphere","Troposphere","Thermosphere"],2,"Most weather occurs in the troposphere."],
-["English","Which word is an example of an adverb?",["Beautiful","Beauty","Beautifully","Beautify"],2,"Beautifully describes how an action is performed."],
-["General Knowledge","In which year did Nigeria gain independence?",["1957","1960","1963","1966"],1,"Nigeria gained independence on 1 October 1960."],
-["Technology","What is phishing?",["A computer repair method","A fraudulent attempt to obtain sensitive information","A programming language","A file compression technique"],1,"Phishing uses deceptive messages or websites to steal sensitive information."],
-["Mathematics","What is 12 squared?",["124","132","144","156"],2,"12 multiplied by 12 equals 144."]
-]
+const LEVELS=[{id:"beginner",name:"Beginner",count:10},{id:"intermediate",name:"Intermediate",count:20},{id:"advanced",name:"Advanced",count:40}];
+const EXAMS={
+ waec:{name:"WAEC",desc:"West African senior school examination",groups:{"Science and Mathematics":["Mathematics","Further Mathematics","Physics","Chemistry","Biology","Agricultural Science","Technical Drawing"],"Languages and Arts":["English Language","Literature in English","History","Government","Geography","Yoruba","Igbo","Hausa","French"],"Business and Commercial Studies":["Economics","Commerce","Financial Accounting","Marketing","Office Practice"],"Religious Studies":["Christian Religious Studies","Islamic Studies"],"Creative and Applied Studies":["Visual Arts","Music","Food and Nutrition","Clothing and Textiles"]}},
+ neco:{name:"NECO",desc:"National Examinations Council",groups:{"Science and Mathematics":["Mathematics","Further Mathematics","Physics","Chemistry","Biology","Agricultural Science","Computer Studies"],"Languages and Humanities":["English Language","Literature in English","Government","History","Geography","French","Yoruba","Igbo","Hausa"],"Business Studies":["Economics","Commerce","Financial Accounting","Marketing"],"Religious Studies":["Christian Religious Studies","Islamic Studies"],"Technical and Vocational Studies":["Technical Drawing","Auto Mechanics","Electronics Works","Building Construction"]}},
+ jamb:{name:"JAMB / UTME",desc:"University Tertiary Matriculation Examination",groups:{"Compulsory Subject":["Use of English"],"Science and Technology":["Mathematics","Physics","Chemistry","Biology","Agricultural Science","Computer Studies"],"Arts and Humanities":["Literature in English","Government","History","Geography","Christian Religious Studies","Islamic Studies","French"],"Business and Social Sciences":["Economics","Commerce","Accounting"]}},
+ other:{name:"Other Examinations",desc:"More examination pathways",groups:{"University and Polytechnic":["Mathematics","English Language","Engineering Basics","Computer Studies"],"Professional Examinations":["Accounting Principles","Business Management","Project Management"],"Scholarship and Aptitude Tests":["Quantitative Reasoning","Verbal Reasoning","Logical Reasoning"],"International Examinations":["SAT Mathematics","SAT Reading and Writing","IELTS English"],"General Knowledge":["World Knowledge","Science and Technology","Civic Knowledge"]}}
 };
-const LEVELS = {
-  beginner:10,
-  intermediate:20,
-  advanced:40
+// Starter question banks: questions are deliberately stored by subject, never mixed.
+const BANKS={
+ "Mathematics":[
+  ["What is 15% of 200?",["20","25","30","35"],2,"15% of 200 is 0.15 × 200 = 30."],
+  ["Simplify 3/4 + 1/8.",["4/12","7/8","5/8","1/2"],1,"3/4 is 6/8; 6/8 + 1/8 = 7/8."],
+  ["Solve: 5x = 45.",["8","9","10","11"],1,"Divide both sides by 5: x = 9."],
+  ["What is the area of a rectangle 8 cm long and 5 cm wide?",["13 cm²","26 cm²","40 cm²","80 cm²"],2,"Area = length × width = 8 × 5 = 40 cm²."],
+  ["What is the value of 7²?",["14","21","49","77"],2,"7² means 7 × 7 = 49."],
+  ["Express 0.6 as a fraction in its simplest form.",["1/6","3/5","2/3","6/100"],1,"0.6 = 6/10 = 3/5."],
+  ["Find the perimeter of a square with side 6 cm.",["12 cm","18 cm","24 cm","36 cm"],2,"Perimeter of a square = 4 × side = 24 cm."],
+  ["What is the mean of 2, 4, 6 and 8?",["4","5","6","8"],1,"Mean = (2 + 4 + 6 + 8) ÷ 4 = 5."],
+  ["Convert 3.5 kilometres to metres.",["35 m","350 m","3,500 m","35,000 m"],2,"1 kilometre = 1,000 metres, so 3.5 km = 3,500 m."],
+  ["What is the next number: 3, 6, 9, 12, ...?",["13","14","15","18"],2,"The sequence increases by 3; the next number is 15."]
+ ],
+"English Language":[
+  ["Choose the correctly spelt word.",["Accomodation","Accommodation","Acommodation","Acomodation"],1,"Accommodation has double c and double m."],
+  ["Choose the noun in this sentence: 'The girl sang sweetly.'",["The","girl","sang","sweetly"],1,"Girl names a person, so it is a noun."],
+  ["Choose the opposite of 'ancient'.",["Old","Historic","Modern","Antique"],2,"Modern means relating to the present or recent times."],
+  ["Choose the correct plural of 'child'.",["Childs","Childes","Children","Childrens"],2,"The irregular plural of child is children."],
+  ["Which word is an adjective?",["Quickly","Beauty","Beautiful","Beautify"],2,"Beautiful describes a noun, so it is an adjective."],
+  ["Choose the correct sentence.",["She go to school.","She goes to school.","She going school.","She gone to school."],1,"With 'she' in the simple present, the verb takes -s: goes."],
+  ["What is the past tense of 'teach'?",["Teached","Taught","Teaching","Teaches"],1,"Teach is an irregular verb; its past tense is taught."],
+  ["Choose a synonym for 'begin'.",["Finish","Start","Close","End"],1,"Start has the same meaning as begin."],
+  ["Identify the adverb: 'He ran quickly.'",["He","ran","quickly","none"],2,"Quickly describes how he ran; it is an adverb."],
+  ["Choose the correct article: 'She ate ___ orange.'",["a","an","thee","no article"],1,"Use 'an' before a vowel sound; orange begins with a vowel sound."]
+ ]
 };
-
-let unlocked = "beginner";
-let completed = {};
-let level = "";
-let quizQuestions = [];
-let current = 0;
-let answers = {};
-let score = 0;
-
-function loadProgress(){
-  try{
-    const saved = JSON.parse(
-      localStorage.getItem("quickplayProgress")
-    );
-
-    if(saved){
-      const order = ["beginner","intermediate","advanced"];
-
-      if(order.includes(saved.unlocked)){
-        unlocked = saved.unlocked;
-      }
-
-      completed = saved.completed || {};
-    }
-  }catch(error){}
-}
-
-function saveProgress(){
-  localStorage.setItem(
-    "quickplayProgress",
-    JSON.stringify({
-      unlocked:unlocked,
-      completed:completed
-    })
-  );
-}
-
-function showScreen(id){
-  ["home","levels","quiz","results"].forEach(screen=>{
-    document.getElementById(screen).classList.add("hidden");
-  });
-
-  document.getElementById(id).classList.remove("hidden");
-}
-
-function showLevels(){
-  updateLevelButtons();
-  showScreen("levels");
-}
-
-function updateLevelButtons(){
-  const order = ["beginner","intermediate","advanced"];
-  const unlockedIndex = order.indexOf(unlocked);
-
-  order.forEach((name,index)=>{
-    const btn = document.getElementById(name+"Btn");
-    const allowed = index <= unlockedIndex;
-
-    btn.disabled = !allowed;
-
-    btn.querySelector("small").textContent =
-      LEVELS[name]+" Questions"+(allowed?"":" 🔒");
-  });
-
-  const done = order.filter(name=>completed[name]).length;
-
-  document.getElementById("homeProgress").textContent =
-    done+" of 3 levels completed. "+unlocked+" unlocked.";
-}
-
-function shuffle(list){
-  const copy = [...list];
-
-  for(let i=copy.length-1;i>0;i--){
-    const j = Math.floor(Math.random()*(i+1));
-    [copy[i],copy[j]] = [copy[j],copy[i]];
-  }
-
-  return copy;
-}
-
-function startQuiz(selectedLevel){
-  const order = ["beginner","intermediate","advanced"];
-
-  if(order.indexOf(selectedLevel)>order.indexOf(unlocked)){
-    alert("Complete the previous level first.");
-    return;
-  }
-
-  level = selectedLevel;
-  quizQuestions = shuffle(questions[level]);
-
-  if (quizQuestions.length < LEVELS[level]) {
-    alert("The question bank is incomplete.");
-    return;
-  }
-
-  quizQuestions = quizQuestions.slice(0, LEVELS[level]);
-  current = 0;
-  answers = {};
-  score = 0;
-
-  showScreen("quiz");
-  displayQuestion();
-}
-
-function displayQuestion(){
-  const q = quizQuestions[current];
-
-  document.getElementById("levelName").textContent =
-    level.charAt(0).toUpperCase()+level.slice(1);
-
-  document.getElementById("questionCount").textContent =
-    "Question "+(current+1)+" of "+quizQuestions.length;
-
-  document.getElementById("progressFill").style.width =
-    ((current+1)/quizQuestions.length*100)+"%";
-
-  document.getElementById("categoryName").textContent = q[0];
-  document.getElementById("questionText").textContent = q[1];
-
-  const box = document.getElementById("answers");
-  box.innerHTML = "";
-
-  q[2].forEach((option,index)=>{
-    const btn = document.createElement("button");
-
-    btn.className = "answer";
-    btn.textContent =
-      String.fromCharCode(65+index)+". "+option;
-
-    if(answers[current]===index){
-      btn.classList.add("selected");
-    }
-
-    if(answers[current]!==undefined){
-      btn.disabled = true;
-
-      if(index===q[3]){
-        btn.classList.add("correct");
-      }else if(index===answers[current]){
-        btn.classList.add("wrong");
-      }
-    }
-
-    btn.onclick = ()=>selectAnswer(index);
-    box.appendChild(btn);
-  });
-
-  const explanation = document.getElementById("explanation");
-
-  if(answers[current]!==undefined){
-    explanation.classList.remove("hidden");
-
-    explanation.innerHTML =
-      "<strong>"+
-      (answers[current]===q[3]?"Correct!":"Not quite.")+
-      "</strong><br>"+q[4];
-  }else{
-    explanation.classList.add("hidden");
-    explanation.textContent = "";
-  }
-
-  document.getElementById("previousBtn").disabled =
-    current===0;
-
-  document.getElementById("nextBtn").textContent =
-    current===quizQuestions.length-1?
-    "Finish Quiz":"Next";
-}
-
-function selectAnswer(index){
-  if(answers[current]!==undefined)return;
-
-  answers[current] = index;
-  displayQuestion();
-}
-
-function previousQuestion(){
-  if(current>0){
-    current--;
-    displayQuestion();
-  }
-}
-
-function nextQuestion(){
-  if(answers[current]===undefined){
-    alert("Please select an answer first.");
-    return;
-  }
-
-  if(current<quizQuestions.length-1){
-    current++;
-    displayQuestion();
-  }else{
-    finishQuiz();
-  }
-}
-
-function finishQuiz(){
-  score = 0;
-
-  quizQuestions.forEach((q,index)=>{
-    if(answers[index]===q[3]){
-      score++;
-    }
-  });
-
-  const total = quizQuestions.length;
-  const percent = Math.round(score/total*100);
-
-  document.getElementById("finalScore").textContent =
-    score+" / "+total;
-
-  document.getElementById("percentage").textContent =
-    percent+"% score";
-
-  document.getElementById("resultLevel").textContent =
-    level.charAt(0).toUpperCase()+level.slice(1)+" Level";
-
-  let message = "";
-
-  if(percent>=80){
-    message = "Excellent performance! Keep it up!";
-  }else if(percent>=60){
-    message = "Good work! You are making progress.";
-  }else if(percent>=40){
-    message = "Keep practising. You can improve.";
-  }else{
-    message = "Don't give up. Learn from your mistakes and try again.";
-  }
-
-  document.getElementById("resultMessage").textContent =
-    message;
-
-  const order = ["beginner","intermediate","advanced"];
-
-  completed[level] = true;
-
-  const position = order.indexOf(level);
-
-  if(position<2){
-    unlocked = order[position+1];
-
-    document.getElementById("continueBtn").textContent =
-      "Unlock "+
-      order[position+1].charAt(0).toUpperCase()+
-      order[position+1].slice(1);
-  }else{
-    document.getElementById("continueBtn").textContent =
-      "Play Again";
-  }
-
-  saveProgress();
-  updateLevelButtons();
-  showScreen("results");
-}
-
-function continueAfterResult(){
-  const order = ["beginner","intermediate","advanced"];
-  const position = order.indexOf(level);
-
-  if(position<2){
-    showLevels();
-  }else{
-    startQuiz("advanced");
-  }
-}
-
-function quitQuiz(){
-  if(confirm("Are you sure you want to leave this quiz? Your current round will end.")){
-    showLevels();
-  }
-}
-
-function resetProgress(){
-  if(confirm("Reset all unlocked levels and saved progress?")){
-    unlocked = "beginner";
-    completed = {};
-
-    saveProgress();
-    updateLevelButtons();
-    showScreen("home");
-  }
-}
-
-loadProgress();
-updateLevelButtons();
-showScreen("home");
+const STORAGE_KEY="quickplay_trivia_v2";
+let data=loadData(),selectedExam="waec",selectedSubject="Mathematics",activeLevel="beginner",quizItems=[],answers={},qIndex=0,timer=null,secondsLeft=0,quizStartedAt=0;
+function loadData(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY))||{name:"",progress:{},history:[],achievements:[]}}catch(e){return{name:"",progress:{},history:[],achievements:[]}}}
+function saveData(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data));updatePlayerPill()}
+function updatePlayerPill(){document.getElementById("playerPill").textContent=data.name||"Guest player"}
+function keyFor(exam,subject){return exam+"::"+subject}
+function progressFor(exam,subject){const key=keyFor(exam,subject);if(!data.progress[key])data.progress[key]={unlocked:0,best:{},completed:[]};return data.progress[key]}
+function showOnly(id){document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");window.scrollTo(0,0)}
+function goHome(){showOnly("homeScreen")}
+function showExams(){showOnly("examScreen");renderExams()}
+function renderExams(){const box=document.getElementById("examList");box.innerHTML="";Object.entries(EXAMS).forEach(([id,exam])=>{const b=document.createElement("button");b.className="tile";b.innerHTML=`<strong>${exam.name}</strong><small>${exam.desc}</small>`;b.onclick=()=>showSubjects(id);box.appendChild(b)})}
+function renderHome(){const box=document.getElementById("homeCategories");box.innerHTML="";["waec","neco","jamb","other"].forEach(id=>{const e=EXAMS[id],b=document.createElement("button");b.className="tile";b.innerHTML=`<strong>${e.name}</strong><small>${e.desc}</small>`;b.onclick=()=>showSubjects(id);box.appendChild(b)})}
+function showSubjects(examId){selectedExam=examId;const exam=EXAMS[examId];document.getElementById("examEyebrow").textContent=exam.name;document.getElementById("subjectHeading").textContent="Choose a subject";const root=document.getElementById("subjectGroups");root.innerHTML="";Object.entries(exam.groups).forEach(([group,subjects])=>{const section=document.createElement("div");section.className="subject-group";const h=document.createElement("h3");h.textContent=group;section.appendChild(h);const grid=document.createElement("div");grid.className="subject-grid";subjects.forEach(subject=>{const b=document.createElement("button");b.className="subject-btn";const p=progressFor(examId,subject);b.innerHTML=`${subject}<small>${p.completed.length} level(s) completed</small>`;b.onclick=()=>showLevelsFor(examId,subject);grid.appendChild(b)});section.appendChild(grid);root.appendChild(section)});showOnly("subjectScreen")}
+function showLevelsFor(exam,subject){selectedExam=exam;selectedSubject=subject;showLevels()}
+function showLevels(){const p=progressFor(selectedExam,selectedSubject);document.getElementById("levelEyebrow").textContent=EXAMS[selectedExam].name+" •
+"+selectedSubject;document.getElementById("levelHeading").textContent="Choose difficulty";const root=document.getElementById("levelList");root.innerHTML="";LEVELS.forEach((level,index)=>{const unlocked=index<=p.unlocked;const best=p.best[level.id];const count=(BANKS[selectedSubject]||[]).length;const card=document.createElement("div");card.className="level-card";card.innerHTML=`<h3>${level.name} ${unlocked?"":"🔒"}</h3><p class="muted">${level.count} questions • Pass mark 70%</p><p class="muted">${best===undefined?"Not attempted":"Best score: "+best+"%"}</p><p class="muted">Available starter questions: ${count}</p><button ${!unlocked?"disabled":""} data-level="${level.id}">${unlocked?"Start level":"Locked"}</button>`;card.querySelector("button").onclick=()=>startQuiz(level.id);root.appendChild(card)});showOnly("levelScreen")}
+function startQuiz(levelId){const level=LEVELS.find(x=>x.id===levelId);const bank=BANKS[selectedSubject]||[];if(bank.length<level.count){alert(`${selectedSubject} currently has ${bank.length} prepared questions. This level requires ${level.count}. We must expand and verify this subject's question bank before opening this level.`);return}activeLevel=levelId;quizItems=shuffle(bank).slice(0,level.count);answers={};qIndex=0;secondsLeft=level.count*45;quizStartedAt=Date.now();document.getElementById("quizEyebrow").textContent=EXAMS[selectedExam].name+" • "+selectedSubject;document.getElementById("quizLevelTitle").textContent=level.name+" practice";showOnly("quizScreen");renderQuestion();clearInterval(timer);timer=setInterval(()=>{secondsLeft--;document.getElementById("timerText").textContent=formatTime(secondsLeft);if(secondsLeft<=0){clearInterval(timer);finishQuiz(true)}},1000);document.getElementById("timerText").textContent=formatTime(secondsLeft)}
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function formatTime(s){return Math.floor(Math.max(0,s)/60)+":"+String(Math.max(0,s)%60).padStart(2,"0")}
+function renderQuestion(){const item=quizItems[qIndex],chosen=answers[qIndex];document.getElementById("questionCount").textContent=(qIndex+1)+"/"+quizItems.length;document.getElementById("liveScore").textContent=Object.keys(answers).length;document.getElementById("quizProgress").style.width=((qIndex+1)/quizItems.length*100)+"%";document.getElementById("questionCategory").textContent=selectedSubject;document.getElementById("questionText").textContent=item[0];const list=document.getElementById("optionsList");list.innerHTML="";item[1].forEach((option,index)=>{const b=document.createElement("button");b.className="option"+(chosen===index?" selected":"");b.textContent=String.fromCharCode(65+index)+".
+"+option;b.onclick=()=>{answers[qIndex]=index;renderQuestion()};list.appendChild(b)});const exp=document.getElementById("explanation");exp.classList.add("hidden");exp.textContent="";document.getElementById("previousBtn").disabled=qIndex===0;document.getElementById("nextBtn").textContent=qIndex===quizItems.length-1?"Submit answers":"Next"}
+function moveQuestion(direction){if(direction===1&&qIndex===quizItems.length-1){finishQuiz(false);return}qIndex=Math.max(0,Math.min(quizItems.length-1,qIndex+direction));renderQuestion()}
+function finishQuiz(timedOut){clearInterval(timer);let correct=0;quizItems.forEach((item,index)=>{if(answers[index]===item[2])correct++});const percent=Math.round(correct/quizItems.length*100),passed=percent>=70,levelIndex=LEVELS.findIndex(x=>x.id===activeLevel),p=progressFor(selectedExam,selectedSubject);p.best[activeLevel]=Math.max(p.best[activeLevel]||0,percent);if(!p.completed.includes(activeLevel))p.completed.push(activeLevel);if(passed&&levelIndex<2)p.unlocked=Math.max(p.unlocked,levelIndex+1);const duration=Math.round((Date.now()-quizStartedAt)/1000);data.history.unshift({exam:selectedExam,subject:selectedSubject,level:activeLevel,score:percent,correct,total:quizItems.length,date:new Date().toISOString(),duration});data.history=data.history.slice(0,100);awardAchievements();saveData();document.getElementById("resultTitle").textContent=passed?"Well done!":"Keep practising";document.getElementById("resultMessage").textContent=(timedOut?"Time is up. ":"")+`You scored ${percent}%. You answered ${correct} out of ${quizItems.length} correctly.`;document.getElementById("resultScore").textContent=percent+"%";document.getElementById("resultCorrect").textContent=correct+"/"+quizItems.length;document.getElementById("resultTime").textContent=formatTime(duration);let message=passed?"You passed this level. ":"You need at least 70% to unlock the next level. ";if(passed&&levelIndex<2)message+="The next difficulty is now unlocked for this examination and subject.";else if(passed)message+="You have completed the Advanced level for this subject.";document.getElementById("unlockMessage").textContent=message;showOnly("resultScreen")}
+function quitQuiz(){if(confirm("Exit this practice? Your current attempt will not be saved.")){clearInterval(timer);showLevels()}}
+function showSubjectsBack(){showSubjects(selectedExam)}
+function awardAchievements(){const total=data.history.length;if(total>=1&&!data.achievements.includes("first"))data.achievements.push("first");if(total>=5&&!data.achievements.includes("five"))data.achievements.push("five");if(data.history.some(x=>x.score>=90)&&!data.achievements.includes("ninety"))data.achievements.push("ninety");if(data.history.some(x=>x.level==="advanced"&&x.score>=70)&&!
+data.achievements.includes("advanced"))data.achievements.push("advanced")}
+function showProfile(){document.getElementById("playerName").value=data.name||"";renderAchievements();showOnly("profileScreen")}
+function saveProfile(){data.name=document.getElementById("playerName").value.trim().slice(0,24);saveData();alert("Profile saved on this device.")}
+function renderAchievements(){const names={first:"First practice completed",five:"Five practice sessions completed",ninety:"Scored 90% or higher",advanced:"Passed an Advanced level"};const box=document.getElementById("achievementList");box.innerHTML="";const earned=data.achievements||[];Object.entries(names).forEach(([id,name])=>{const p=document.createElement("p");p.textContent=(earned.includes(id)?"🏆 ":"🔒 ")+name;box.appendChild(p)})}
+function showDashboard(){const box=document.getElementById("dashboardContent");box.innerHTML="";if(!data.history.length){box.textContent="No practice completed yet."}else{data.history.slice(0,20).forEach(item=>{const p=document.createElement("p");p.textContent=`${EXAMS[item.exam].name} • ${item.subject} • ${item.level} — ${item.score}% (${item.correct}/${item.total})`;box.appendChild(p)})}const lb=document.getElementById("leaderboardContent");lb.innerHTML="";const sorted=[...data.history].sort((a,b)=>b.score-a.score).slice(0,10);if(!sorted.length){lb.textContent="No scores recorded yet."}else sorted.forEach((item,index)=>{const p=document.createElement("p");p.textContent=`${index+1}. ${data.name||"Guest"}: ${item.score}% — ${item.subject} (${EXAMS[item.exam].name})`;lb.appendChild(p)});showOnly("dashboardScreen")}
+function init(){updatePlayerPill();renderHome();}
+init();
 </script>
-
 </body>
 </html>
