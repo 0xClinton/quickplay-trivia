@@ -30,13 +30,15 @@ jobs:
         run: |
           npm init -y
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npm install @capacitor/assets
 
-      - name: Prepare offline game
+      - name: Prepare game and icon
         run: |
-          mkdir -p www
+          mkdir -p www assets
           cp index.html www/index.html
+          cp quickplay-icon.png assets/icon.png
 
-      - name: Configure Android app
+      - name: Configure app
         run: |
           cat > capacitor.config.json <<'EOF'
           {
@@ -49,6 +51,13 @@ jobs:
       - name: Generate Android project
         run: |
           npx cap add android
+
+      - name: Generate app icons
+        run: |
+          npx @capacitor/assets generate --android
+
+      - name: Sync Android project
+        run: |
           npx cap sync android
 
       - name: Build APK
@@ -62,4 +71,3 @@ jobs:
         with:
           name: QuickPlay-Trivia-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          
